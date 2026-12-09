@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compartment Opening Heights</title>
+<meta name="claude:search" content="A decision brief showing how many modular tool boxes, drawer units and organizers fit a service body compartment's clear door opening at heights from 13.5 to 17.5 inches in half-inch steps. It has a step chart, a clearance setting, what each half inch adds, fit counts by brand, and a full box-by-box fit table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
+<style>
+/* VOICE: work brief for a design meeting, newspaper graphics desk.
+   IDEA: a timetable of opening heights, each half inch a stop with what boards there.
+   PICTURE: a step chart of boxes that fit, rising with the opening, current 15.5" marked.
+   COLOUR and TYPE: Swiss timetable: white, black, signal red, one grey; Archivo wide 800 + Archivo.
+   LAYOUT: strict left edge, big numerals in a left column, thick top rules. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#d9d9d9,#333);--red:#e4002b;--soft:light-dark(#f3f3f3,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+.rule{border-top:6px solid var(--ink)}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+.filter{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.filter input,.filter select{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+
+<style>
+[hidden]{display:none!important}
+#detail .back{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+#detail .back:focus-visible,#detail .bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#dname:focus{outline:none}
+#detail h1{font-size:clamp(30px,4.6vw,48px);margin:18px 0 4px;max-width:24ch}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:22px}
+@media(max-width:760px){.dgrid{grid-template-columns:1fr}}
+#detail .bar{display:flex;flex-wrap:wrap;gap:8px}
+#detail .bar button{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+#detail .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#vt{margin-bottom:10px}#m3{margin-top:10px}
+#stage3{position:relative;height:clamp(300px,48vw,480px);background:light-dark(#fff,#c9d2d8);border:1px solid var(--line)}
+#m3msg{position:absolute;inset:0;display:grid;place-items:center}
+#stage3{overflow:hidden}#stage3,#stage3 canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#m3 button,#vt button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#stage3 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+#draw{background:light-dark(#fff,#eef2f4);border:1px solid var(--line);padding:10px}
+#draw svg{display:block;width:100%;max-height:480px;--ink:#111518;--tire:#17191b;--tread:#5b6268;--clear:#e4f4fb;--bin:#9fbccb;--fg:#17222b;--accent:#0b6e8a}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:15px}.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:600}
+.fitrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.fitrow span{border:1px solid var(--line);padding:4px 8px;font-size:14px}.fitrow span.y{border-color:var(--ink);font-weight:600}.fitrow span.cur{outline:2px solid var(--red)}
+a.bc{color:inherit;text-decoration:none}a.bc:hover{border-top-color:var(--red)}a.bc:hover strong{color:var(--red)}a.bc:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#all tbody tr{cursor:pointer}#all tbody tr:hover td{background:var(--soft)}#all a.go{text-decoration:none}#all a.go:hover{color:var(--red)}
+</style>
+<section id="detail" class="band rule" hidden aria-live="polite">
+<button type="button" class="back" id="back">← Back to all boxes</button>
+<p class="mute" id="dsys" style="margin:22px 0 0;font-weight:600"></p>
+<h1 id="dname" tabindex="-1"></h1>
+<div class="dgrid">
+<div><div class="bar" id="vt" hidden><button id="v3d" aria-pressed="true">3D model</button><button id="v2d" aria-pressed="false">Drawing</button></div>
+<div id="stage3" hidden><div id="m3msg" class="mute">Loading 3D model…</div></div><div class="bar" id="m3" hidden></div><div id="draw"></div><p class="mute" id="cap" style="font-size:14px"></p></div>
+<div id="dspec"></div>
+</div>
+</section>
+<style>
+header .filter.top{margin-top:22px}header .filter label{display:grid;gap:4px;font-weight:600;font-size:14px}
+header h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.lede{font-size:17px;max-width:66ch;margin:14px 0 0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.ctl button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fig{position:relative;height:clamp(300px,42vw,420px);margin-top:24px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<header class="band rule">
+<h1 id="headline">Raising the opening to 17&nbsp;in. fits every box</h1>
+<p class="intro" style="font-size:18px;max-width:65ch;margin:10px 0 8px">The primary driver for this body is more usable space for contractors to store their modular box systems in the side compartments. That means keeping enough compartment depth for the boxes and a proper compartment height to slide them in. The body height was already raised to 42&nbsp;in. to reach the current opening.</p>
+<p class="lede" id="lede"></p>
+<div class="filter top" role="group" aria-label="Filter boxes"><label>Manufacturer<select id="sys"><option value="">All manufacturers</option></select></label><label>Type<select id="ft"><option value="">All types</option><option value="box">Tool boxes</option><option value="drawer">Drawer units</option><option value="org">Organizers</option></select></label></div>
+<div class="ctl" role="group" aria-label="Clearance above the box">
+<span>Clearance above the box:</span>
+<button type="button" data-c="0">None</button><button type="button" data-c="0.25">¼ in.</button><button type="button" data-c="0.5">½ in.</button><button type="button" data-c="1">1 in.</button>
+</div>
+<div class="fig"><svg id="chart" role="img" aria-label="Boxes that fit at each opening height"></svg></div>
+<p class="mute" style="font-size:14px" id="chartnote">The clearance is the gap needed to slide a box in over the door frame or lip. Bars show how many of the boxes shown fit; the red bar is the current clear height.</p>
+<aside class="note" aria-labelledby="noteh">
+<h2 id="noteh">What the 15.5 in. opening measures</h2>
+<p>On the current design, 15.5 in. is the clearance from door frame to door frame. Inside the compartment, the lock hardware leaves less room.</p>
+<p class="hwhow"><strong>Try it:</strong> tap a switch to take that hardware out of the design (or put it back). The chart above and the lists and tables below update to the new clear height.</p>
+<div class="hw" role="group" aria-label="Lock hardware in the design">
+<button type="button" role="switch" data-hw="ml" aria-checked="true"><span class="sw" aria-hidden="true"></span><span class="lbl"><b>Master locks</b><span class="mute">13.88 in. clear height</span></span><span class="state"></span></button>
+<button type="button" role="switch" data-hw="rl" aria-checked="true"><span class="sw" aria-hidden="true"></span><span class="lbl"><b>Rotary lock strikes</b><span class="mute">14.06 in. clear height</span></span><span class="state"></span></button>
+</div>
+<p id="curclear" style="font-weight:600"></p>
+<p id="locknote" class="mute"></p>
+</aside>
+<style>.note{margin-top:22px;border-left:4px solid var(--red);padding:4px 0 4px 18px;max-width:70ch}.note h2{font-size:22px;margin:0 0 6px}.note p{margin:6px 0}.hwhow{background:var(--soft);padding:10px 12px;font-size:15px}
+.hw{display:grid;gap:10px;margin:12px 0;max-width:520px}
+.hw button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;font:15px Archivo,sans-serif;min-height:56px;padding:10px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.hw .lbl{display:grid;gap:2px}.hw .lbl .mute{font-size:13px}
+.hw .sw{width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .15s}
+.hw .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0005;transition:left .15s}
+.hw button[aria-checked=true] .sw{background:var(--red)}.hw button[aria-checked=true] .sw::after{left:23px}
+.hw .state{font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor}
+.hw button[aria-checked=false]{color:var(--mute);border-style:dashed}
+.hw button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hw .sw,.hw .sw::after{transition:none}}</style>
+</header>
+
+<style>
+.stops{display:grid;gap:0;margin-top:18px}
+.stop{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.stop .big{font-size:clamp(28px,4vw,40px)}
+.stop .n{font-weight:600}
+.bx{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:10px}.bc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-top:3px solid var(--ink);padding:10px;background:var(--bg)}.th{background:light-dark(#fff,#eef2f4);padding:6px;display:grid;place-items:center;height:72px}.th svg{display:block;width:100%;height:100%;--ink:#111518;--tire:#17191b;--tread:#5b6268;--clear:#e4f4fb;--bin:#9fbccb;--fg:#17222b;--accent:#0b6e8a}.tb{display:flex;align-items:center;gap:12px}.tb .th{width:84px;height:52px;flex:none;padding:4px}
+.bt{display:grid;gap:2px;font-size:14px;line-height:1.35}.bt strong{font-size:15px}
+.stop.cur .big{color:var(--red)}
+@media(max-width:600px){.stop{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band rule">
+<h2 style="font-size:32px">What each half inch adds</h2>
+<p class="mute">Each opening lists the boxes it admits that the step below it does not.</p>
+<div class="stops" id="stops"></div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{border-bottom:3px solid var(--ink);font-weight:600}
+td.all{font-weight:600}
+th.cur,td.cur{background:var(--soft)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--red)}a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+td.y{color:var(--ink)}td.x{color:var(--mute)}
+</style>
+<section class="band rule">
+<h2 style="font-size:32px">Fit by brand</h2>
+<p class="mute">Boxes that fit out of each brand's total.</p>
+<div class="scroll"><table id="brands"></table></div>
+</section>
+
+<section class="band rule">
+<h2 style="font-size:32px">Every box</h2>
+<p class="mute">Height is the box's published exterior height. ● fits, ○ does not. Select a box for its details, 3D model and product page.</p>
+<div class="filter"><input id="q" type="search" placeholder="Search name or model" aria-label="Search boxes"></div>
+<div class="scroll"><table id="all"></table></div>
+<p class="mute" style="font-size:14px;margin-top:18px">Source: the Modular Tool Storage Catalog as of December 8, 2026: 97 tool boxes, drawer units and organizers, with rolling boxes and anything deeper than 20 in. removed. Heights come from manufacturer and retailer listings plus figures checked by hand. Fit here is height only; all listed boxes are 18 in. deep or less.</p>
+</section>
+
+<script>
+{
+const DATA=[["Milwaukee Packout","Compact Tool Box","48-22-8422","box",9.8,16.2,13.0,"https://www.milwaukeetool.com/products/details/packout-compact-tool-box/48-22-8422",{"dr":0}],["Milwaukee Packout","Tool Case w/ Customizable Foam","48-22-8450","box",20.7,15.2,6.2,"https://www.milwaukeetool.com/products/details/packout-tool-case-w-customizable-insert/48-22-8450",{"dr":0}],["Milwaukee Packout","Tool Box","48-22-8424","box",22.1,16.2,6.5,"https://www.milwaukeetool.com/products/details/packout-tool-box/48-22-8424",{"dr":0}],["Milwaukee Packout","Large Tool Box","48-22-8425","box",22.1,16.2,11.1,"https://www.milwaukeetool.com/products/details/packout-large-tool-box/48-22-8425",{"dr":0}],["Milwaukee Packout","XL Tool Box","48-22-8429","box",22.05,16.14,16.93,"https://www.milwaukeetool.com/products/details/packout-xl-tool-box/48-22-8429",{"dr":0}],["Milwaukee Packout","XL Tool Box with Top Handle","48-22-8423","box",22.0,16.25,17.0,"https://www.milwaukeetool.com/products/details/packout-xl-tool-box/48-22-8423",{"dr":0}],["Milwaukee Packout","Cabinet","48-22-8445","box",19.5,14.5,14.7,"https://www.milwaukeetool.com/products/details/packout-cabinet/48-22-8445",{"dr":0}],["Milwaukee Packout","1-Drawer Tool Box","48-22-8441","drawer",22.2,16.3,14.3,"https://www.milwaukeetool.com/products/details/packout-single-drawer-tool-box/48-22-8441",{"dr":1}],["Milwaukee Packout","2-Drawer Tool Box","48-22-8442","drawer",22.2,16.3,14.3,"https://www.milwaukeetool.com/products/details/packout-2-drawer-tool-box/48-22-8442",{"dr":2}],["Milwaukee Packout","3-Drawer Tool Box","48-22-8443","drawer",22.2,16.3,14.3,"https://www.milwaukeetool.com/products/details/packout-3-drawer-tool-box/48-22-8443",{"dr":3}],["Milwaukee Packout","Multi-Depth 3-Drawer Tool Box","48-22-8447","drawer",22.2,16.3,14.3,"https://www.milwaukeetool.com/products/details/packout-multi-depth-3-drawer-tool-box/48-22-8447",{"dr":3}],["Milwaukee Packout","4-Drawer Tool Box","48-22-8444","drawer",22.2,16.3,14.3,"https://www.milwaukeetool.com/products/details/packout-4-drawer-tool-box/48-22-8444",{"dr":4}],["Milwaukee Packout","Compact Low-Profile Organizer","48-22-8436","org",9.8,16.2,2.5,"https://www.milwaukeetool.com/products/details/packout-compact-low-profile-organizer/48-22-8436",{"dr":0}],["Milwaukee Packout","Compact Organizer","48-22-8435","org",9.8,15.2,4.6,"https://www.milwaukeetool.com/products/details/packout-compact-organizer/48-22-8435",{"dr":0}],["Milwaukee Packout","Low-Profile Organizer","48-22-8431","org",19.7,16.3,2.5,"https://www.milwaukeetool.com/products/details/packout-low-profile-organizer/48-22-8431",{"dr":0}],["Milwaukee Packout","Organizer","48-22-8430","org",19.7,15.2,4.6,"https://www.milwaukeetool.com/products/details/packout-organizer/48-22-8430",{"dr":0}],["Milwaukee Packout","Deep Organizer","48-22-8432","org",19.7,15.2,7.0,"https://www.milwaukeetool.com/products/details/packout-deep-organizer/48-22-8432",{"dr":0}],["DeWalt ToughSystem 2.0","Compact Deep Tool Box","DWST08035","box",10.04,15.11,13.94,"https://www.dewalt.com/product/dwst08035/toughsystem-20-deep-compact-toolbox",{"dr":0}],["DeWalt ToughSystem 2.0","Small Tool Box","DWST08165","box",21.26,14.63,7.02,"https://www.dewalt.com/product/dwst08165/toughsystem-20-toolbox",{"dr":0}],["DeWalt ToughSystem 2.0","Large Tool Box","DWST08300","box",21.26,14.63,12.29,"https://www.dewalt.com/product/dwst08300/toughsystem-20-large-toolbox",{"dr":0}],["DeWalt ToughSystem 2.0","Extra Large Tool Box","DWST08400","box",21.65,14.63,16.19,"https://www.dewalt.com/product/dwst08400/toughsystem-20-extra-large-toolbox",{"dr":0}],["DeWalt ToughSystem 2.0","2-Drawer Unit","DWST08320","drawer",21.8,12.6,13.65,"https://www.dewalt.com/product/dwst08320/toughsystem-20-two-drawer-unit",{"dr":2}],["DeWalt ToughSystem 2.0","3-Drawer Unit","DWST08330","drawer",21.3,12.4,12.7,"https://www.dewalt.com/product/dwst08330/dewalt-toughsystem-20-three-drawer-unit",{"dr":3}],["DeWalt ToughSystem 2.0","Deep Compact Organizer","DWST08020","org",10.47,14.45,5.2,"https://www.dewalt.com/product/dwst08020/toughsystem-20-deep-compact-organizer",{"dr":0}],["DeWalt ToughSystem 2.0","Full-Size Organizer","DWST08040","org",21.13,14.63,5.13,"https://www.dewalt.com/product/dwst08040/toughsystem-20-full-size-organizer",{"dr":0}],["RIDGID Pro Gear 2.0","Power Tool Case","254069","box",22.48,13.82,6.56,"https://www.homedepot.com/p/RIDGID-Pro-Gear-System-Gen-2-0-Stackable-Durable-Compact-Power-Tool-Box-With-Secure-Hang-Mounts-254069/320483553",{"dr":0}],["RIDGID Pro Gear 2.0","Tool Box","254067","box",22.48,14.02,12.44,"https://www.homedepot.com/p/RIDGID-Pro-Gear-System-Gen-2-0-Stackable-Durable-22-in-Modular-Tool-Box-Storage-With-Heavy-Duty-Latches-and-Handles-254067/320483663",{"dr":0}],["RIDGID Pro Gear 2.0","XL Tool Box","254073","box",22.4,14.9,16.1,"https://homedepot.com/p/RIDGID-Pro-Gear-System-Gen-2-0-Durable-XL-22-in-Stackable-Tool-Box-For-Storage-And-Transporting-254073/320483607",{"dr":0}],["RIDGID Pro Gear 2.0","XL 1-Drawer Tool Box","271383","drawer",22.3,15.2,16.3,"https://www.homedepot.com/p/RIDGID-2-0-Pro-Gear-System-22-in-XL-1-Drawer-Modular-Tool-Box-Storage-271383/339902396",{"dr":1}],["RIDGID Pro Gear 2.0","XL 2-Drawer Tool Box","257067","drawer",22.3,15.2,16.2,"https://www.homedepot.com/p/RIDGID-2-0-Pro-Gear-System-22-in-XL-2-Drawers-Modular-Tool-Box-Storage-257067/328335406",{"dr":2}],["RIDGID Pro Gear 2.0","XL 3-Drawer Tool Box","255334","drawer",22.28,15.16,16.26,"https://www.homedepot.com/p/RIDGID-Pro-Gear-System-Gen-2-0-14-6-in-W-Black-Resin-XL-3-Drawer-Durable-Hand-Tool-Box-with-Dividers-For-Internal-Organization-255334/326961926",{"dr":3}],["RIDGID Pro Gear 2.0","XL 4-Drawer Tool Box","257068","drawer",22.28,15.16,16.26,"https://homedepot.com/p/RIDGID-2-0-Pro-Gear-System-22-in-XL-4-Drawers-Modular-Tool-Box-Storage-257068/328335405",{"dr":4}],["RIDGID Pro Gear 2.0","Compact Organizer","254071","org",10.55,13.7,3.74,"https://www.homedepot.com/p/RIDGID-Pro-Gear-System-Gen-2-0-Heavy-Duty-Impact-Resistant-Multi-section-Tool-and-Small-Parts-Organizer-With-Transparent-Lid-254071/320483591",{"dr":0}],["RIDGID Pro Gear 2.0","10-Compartment Organizer","238093","org",22.2,13.58,5.04,"https://www.homedepot.com/p/305855062",{"dr":0}],["Klein MODbox","Hybrid Tool Box, Half Width","54824MB","box",10.9,15.5,14.4,"https://www.kleintools.com/product/54824MB",{"dr":0}],["Klein MODbox","Small Tool Box","54804MB","box",22.0,15.5,6.6,"https://www.kleintools.com/product/54804MB",{"dr":0}],["Klein MODbox","Small Tool Box (MBX)","54300MBX","box",22.0,16.1,7.5,"https://www.kleintools.com/product/54300MBX",{"dr":0}],["Klein MODbox","Medium Tool Box","54803MB","box",22.0,15.5,11.7,"https://www.kleintools.com/product/54803MB",{"dr":0}],["Klein MODbox","Medium Tool Box (MBX)","54200MBX","box",22.0,16.1,12.1,"https://www.kleintools.com/product/54200MBX",{"dr":0}],["Klein MODbox","Compact Single Drawer, Half Width","54843MB","drawer",10.75,15.66,7.5,"https://www.kleintools.com/product/54843MB",{"dr":1}],["Klein MODbox","Compact Single Drawer, Full Width","54844MB","drawer",22.0,15.66,7.5,"https://www.kleintools.com/product/54844MB",{"dr":1}],["Klein MODbox","1-Drawer Tool Box","54821MB","drawer",22.3,16.4,14.4,"https://www.kleintools.com/product/54821MB",{"dr":1}],["Klein MODbox","2-Drawer Tool Box","54822MB","drawer",22.3,16.4,14.4,"https://www.kleintools.com/product/54822MB",{"dr":2}],["Klein MODbox","3-Drawer Tool Box","54823MB","drawer",22.3,16.4,14.4,"https://www.kleintools.com/product/54823MB",{"dr":3}],["Klein MODbox","Multi-Depth 3-Drawer Tool Box","54723MB","drawer",22.3,16.4,14.4,"https://www.kleintools.com/product/54723MB",{"dr":3}],["Klein MODbox","Short Component Box, Half Width","54809MB","org",10.9,17.0,2.9,"https://www.kleintools.com/product/54809MB",{"dr":0}],["Klein MODbox","Short Component Box, Full Width","54807MB","org",22.0,17.0,2.9,"https://www.kleintools.com/product/54807MB",{"dr":0}],["Klein MODbox","Tall Component Box, Half Width","54808MB","org",10.9,15.5,5.2,"https://www.kleintools.com/product/54808MB",{"dr":0}],["Klein MODbox","Component Box, Half Width (MBX)","54500MBX","org",10.9,15.5,5.2,"https://www.kleintools.com/product/54500MBX",{"dr":0}],["Klein MODbox","Tall Component Box, Full Width","54806MB","org",22.0,15.5,5.2,"https://www.kleintools.com/product/54806MB",{"dr":0}],["Klein MODbox","Component Box, Full Width (MBX)","54400MBX","org",22.0,15.7,5.2,"https://www.kleintools.com/product/54400MBX",{"dr":0}],["ToughBuilt StackTech","Compact Tool Box","TB-B1-B-60C","box",10.4,16.0,13.5,"https://www.lowes.com/pd/TOUGHBUILT-STACKTECH-Compact-Plastic-Tool-Box/5014503019",{"dr":0}],["ToughBuilt StackTech","Suitcase Tool Box","TB-B1-B-30","box",21.0,16.0,7.2,"https://www.lowes.com/pd/TOUGHBUILT-21-in-Plastic-Tool-Box/5014502961",{"dr":0}],["ToughBuilt StackTech","Large Tool Box","TB-B1-B-50","box",21.0,16.0,11.7,"https://www.lowes.com/pd/TOUGHBUILT-STACKTECH-Large-21-in-Plastic-Tool-Box/5014502951",{"dr":0}],["ToughBuilt StackTech","XL Tool Box","TB-B1-B-70","box",21.0,16.0,15.6,"https://www.lowes.com/pd/TOUGHBUILT-STACKTECH-XL-21-in-Black-Plastic-Lockable-Tool-Box/5014991759",{"dr":0}],["ToughBuilt StackTech","1-Drawer Tool Box","TB-B1-D-30-1","drawer",21.0,16.0,8.8,"https://www.lowes.com/pd/TOUGHBUILT-StackTech-21-in-Ball-bearing-1-Drawer-Black-Plastic-Tool-Box/5014672723",{"dr":1}],["ToughBuilt StackTech","XL 1-Drawer Locking Box","TB-B1-D-71","drawer",20.98,15.98,15.55,"https://www.lowes.com/pd/TOUGHBUILT-StackTech-1-Drawer-Locking-Box/5016810275",{"dr":1}],["ToughBuilt StackTech","XL 2-Drawer Locking Box","TB-B1-D-72","drawer",20.98,15.98,15.55,"https://www.lowes.com/pd/TOUGHBUILT-StackTech-2-Drawer-Locking-Box/5016180071",{"dr":2}],["ToughBuilt StackTech","XL 3-Drawer Tool Box","TB-B1-D-70-3","drawer",21.0,16.0,15.6,"https://docs.rs-online.com/34b0/A700000015372278.pdf",{"dr":3}],["ToughBuilt StackTech","XL 3-Drawer Locking Box","TB-B1-D-73","drawer",20.98,15.98,15.55,"https://www.lowes.com/pd/TOUGHBUILT-StackTech-3-Drawer-Locking-Box/5016180067",{"dr":3}],["ToughBuilt StackTech","XL 4-Drawer Locking Box","TB-B1-D-74","drawer",20.98,15.98,15.55,"https://www.lowes.com/pd/TOUGHBUILT-StackTech-4-Drawer-Locking-Box/5016180069",{"dr":4}],["ToughBuilt StackTech","12-Compartment Organizer","TB-B1-O-30","org",21.0,16.0,7.2,"https://www.lowes.com/pd/TOUGHBUILT-11-Compartment-Small-Parts-Organizer/5014502963",{"dr":0}],["FLEX Stack Pack","Suitcase Tool Box","FS1103","box",22.0,15.7,8.0,"https://www.flexpowertools.com/stack-pack-suitcase-tool-box-fs1103/",{"dr":0}],["FLEX Stack Pack","Medium Tool Box","FS1102","box",22.0,15.7,11.7,"https://www.flexpowertools.com/stack-pack-medium-tool-box-fs1102/",{"dr":0}],["FLEX Stack Pack","Cabinet","FS1107","box",22.0,15.1,16.3,"https://www.flexpowertools.com/stack-pack-cabinet-fs1107/",{"dr":0}],["FLEX Stack Pack","2-Drawer Tool Box","FS1106","drawer",22.0,15.1,16.3,"https://www.flexpowertools.com/stack-pack-2-drawer-tool-box-fs1106/",{"dr":2}],["FLEX Stack Pack","3-Drawer Tool Box","FS1105","drawer",22.0,15.1,16.3,"https://www.flexpowertools.com/stack-pack-3-drawer-tool-box-fs1105/",{"dr":3}],["FLEX Stack Pack","Half-Size Organizer Box","FS1302","org",10.8,14.9,5.7,"https://www.flexpowertools.com/stack-pack-medium-organizer-box-fs1302/",{"dr":0}],["FLEX Stack Pack","Organizer Box","FS1301","org",22.0,15.7,5.7,"https://www.flexpowertools.com/stack-pack-organizer-box-fs1301/",{"dr":0}],["FLEX Stack Pack","Deep Organizer","FS1303","org",22.0,15.6,8.0,"https://www.flexpowertools.com/stack-pack-deep-organizer-fs1303/",{"dr":0}],["Kobalt CASEstack","Small Storage Box","KCS-SSBOX1-03","box",21.25,14,7,"https://www.lowes.com/pd/Kobalt-CaseStack-Small-Storage-Box/5012928201",{"dr":0}],["Kobalt CASEstack","Medium Tool Box","KCS-MTBOX1-03","box",21.25,14,11,"https://www.lowes.com/pd/Kobalt-CaseStack-Medium-Tool-Box/5012928205",{"dr":0}],["Kobalt CASEstack","Single-Drawer Tool Box","410-225-131","drawer",21,13,14,"https://www.lowes.com/pd/Kobalt-KB-CaseStack-1-Drawer-Box/5016629293",{"dr":1}],["Kobalt CASEstack","2-Drawer Organizer","KCSA-2DRW1-03","drawer",21,14.16,13.5,"https://www.lowes.com/pd/Kobalt-Case-Stack-2-Drawer-Organizer/5014401129",{"dr":2}],["Kobalt CASEstack","3-Drawer Tool Box","410-374-131","drawer",21,13,14,"https://www.lowes.com/pd/Kobalt-KB-CaseStack-3-Drawer-Box/5016629289",{"dr":3}],["Kobalt CASEstack","Half-Size Organizer","KCSA-HORG1-03","org",10.14,13.4,5,"https://www.lowes.com/pd/Kobalt-Case-Stack-Half-size-Organizer/5014401127",{"dr":0}],["Kobalt CASEstack","Full Organizer","KCSA-FORG1-03","org",21,14,5.1,"https://www.lowes.com/pd/Kobalt-Case-Stack-Full-Organizer/5014401125",{"dr":0}],["Ryobi LINK","Standard Tool Box","STM101","box",22.75,17.25,6.0,"https://www.ryobitools.com/products/33287194896",{"dr":0}],["Ryobi LINK","Medium Tool Box","STM102","box",22.75,17.25,9.25,"https://www.ryobitools.com/products/33287194889",{"dr":0}],["Ryobi LINK","2-Drawer Tool Box","STM301","drawer",19.0,16.0,12.0,"https://www.ryobitools.com/products/33287196876",{"dr":2}],["Ryobi LINK","3-Drawer Tool Box","STM302","drawer",19.0,16.0,12.0,"https://www.ryobitools.com/products/33287196883",{"dr":3}],["Ryobi LINK","Small Parts Organizer","STM303","org",20.0,18.0,6.0,"https://www.ryobitools.com/products/33287195800",{"dr":0}],["Ryobi LINK","Compact Small Parts Organizer","STM304","org",10.5,18.0,6.0,"https://www.ryobitools.com/products/33287199358",{"dr":0}],["DeWalt TSTAK","TSTAK II Flat Top","DWST17807","box",17.25,13.0,6.375,"https://www.dewalt.com/product/dwst17807/tstak-ii-flat-top",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"dr":0}],["DeWalt TSTAK","TSTAK I Long Handle Tool Box","DWST17808","box",17.25,13.0,7.3,"https://www.dewalt.com/product/dwst17808/tstak-i-long-handle",{"c":["#1c1c1c","#febd17","#b4b7ba"],"dr":0}],["DeWalt TSTAK","TSTAK VI Deep Box","DWST17806","box",17.3,13.0,11.9,"https://www.dewalt.com/product/dwst17806/tstak-vi-deep-box",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"dr":0}],["DeWalt TSTAK","TSTAK Deep Toolbox with Long Handle","DWST17814","box",17.81,13.31,12.61,"https://www.dewalt.com/product/dwst17814/tstak-deep-toolbox-long-handle",{"c":["#1c1c1c","#febd17","#b4b7ba"],"dr":0}],["DeWalt TSTAK","TSTAK III Single Deep Drawer","DWST17803","drawer",16.69,12.24,6.86,"https://www.dewalt.com/product/dwst17803/tstak-iii-single-deep-drawer",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"dc":["#1c1c1c","#febd17"],"fullpull":true,"dr":1}],["DeWalt TSTAK","TSTAK IV Double Shallow Drawers","DWST17804","drawer",17.3,12.3,6.9,"https://www.dewalt.com/product/dwst17804/tstak-iv-double-shallow-drawers",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"dc":["#1c1c1c","#febd17"],"fullpull":true,"dr":2}],["DeWalt TSTAK","TSTAK V Organizer with Clear Lid","DWST17805","org",17.3,13.0,5.6,"https://www.dewalt.com/product/dwst17805/tstak-v-organizer-clear-lid",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"bin":"#febd17","dr":0}],["Craftsman VersaStack","Suitcase","CMST17830","box",17.0,13.0,6.87,"https://www.craftsman.com/product/cmst17830",{"c":["#1c1c1c","#c8102e","#b4b7ba"],"dr":0}],["Craftsman VersaStack","Deep Toolbox","CMST17825","box",17.0,13.0,11.87,"https://www.craftsman.com/en-us/product/cmst17825/versastack-system-deep-toolbox",{"c":["#1c1c1c","#c8102e","#b4b7ba"],"dr":0}],["Craftsman VersaStack","Deep Drawer Unit","CMST17803","drawer",17.0,12.5,6.87,"https://www.craftsman.com/product/cmst17803",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"dc":["#1c1c1c","#c8102e"],"fullpull":true,"dr":1}],["Craftsman VersaStack","Double Shallow Drawers","CMST17804","drawer",17.0,12.5,6.87,"https://www.craftsman.com/product/cmst17804",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"dc":["#1c1c1c","#c8102e"],"fullpull":true,"dr":2}],["Craftsman VersaStack","Organizer (10-Compartment)","CMST17817","org",17.16,13.14,4.66,"https://www.craftsman.com/en-us/product/cmst17817/versastack-organizer",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"bin":"#c8102e","dr":0}],["Craftsman VersaStack","20-Compartment Organizer","CMST17828","org",17.16,9.75,2.73,"https://www.craftsman.com/product/cmst17828",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"bin":"#c8102e","dr":0}],["Craftsman VersaStack","Compatible 8-Compartment Organizer","CMST17827","org",10.37,7.5,2.76,"https://www.craftsman.com/en-us/product/cmst17827/versastack-compatible-8-compartment-organizer",{"c":["#1c1c1c","#1c1c1c","#b4b7ba"],"bin":"#c8102e","dr":0}]];
+const B=DATA.map(r=>({sys:r[0],n:r[1],m:r[2],t:r[3],w:r[4],d:r[5],h:r[6],ds:r[7],...r[8]})).sort((a,b)=>a.h-b.h||a.sys.localeCompare(b.sys));
+const BASE=[13.5,14,14.5,15,15.5,16,16.5,17,17.5],FRAME=15.5,HW=[{k:'ml',h:13.88,name:'master locks'},{k:'rl',h:14.06,name:'rotary lock strikes'}];
+/* hardware switched on in the design; the current clear height is the lowest of the door frame and that hardware */
+let HWON={ml:true,rl:true};try{const v=JSON.parse(localStorage.getItem('fit-hw'));if(v)HWON={...HWON,...v}}catch(e){}
+let CUR=FRAME,OPEN=BASE,LIMIT='door frame';
+function setCur(){let h=FRAME,lim='door frame';for(const x of HW)if(HWON[x.k]&&x.h<h){h=x.h;lim=x.name}CUR=h;LIMIT=lim;OPEN=[...new Set([...BASE,CUR])].sort((a,b)=>a-b)}
+setCur();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const model=b=>esc(b.m),slug=b=>'box-'+String(b.m).replace(/[^A-Za-z0-9]+/g,'-');
+/* drawing code shared with the Modular Tool Storage Catalog */
+const COLORS={"Milwaukee Packout":["#c0141f","#161618","#c9ccce"],"DeWalt ToughSystem 2.0":["#232427","#35373b","#9aa0a5"],"RIDGID Pro Gear 2.0":["#2b2d30","#1d1f21","#c9ccce"],"Klein MODbox":["#ee6b14","#161618","#2c2e31"],"ToughBuilt StackTech":["#222426","#383b3e","#a7adb2"],"FLEX Stack Pack":["#5a6065","#141517","#b9bec2"],"Kobalt CASEstack":["#1c1c1c","#2a2a2a","#1f5fd1"],"Ryobi LINK":["#55595b","#a6f21c","#2c2e31"],"DeWalt TSTAK":["#1c1c1c","#2a2a2a","#b4b7ba"],"Craftsman VersaStack":["#1e1e1e","#c8102e","#b4b7ba"]};
+/* drawer fronts and pulls where they differ from the lid and latch colors */
+const DRAWERS={"Milwaukee Packout":["var(--body)","#161618"],"DeWalt ToughSystem 2.0":["#232427","#fdbb13"],"RIDGID Pro Gear 2.0":["var(--lid)","#f36a21"],"ToughBuilt StackTech":["#2a2c2e","#f7941d"],"FLEX Stack Pack":["var(--body)","#141517"],"Kobalt CASEstack":["var(--lid)","#6b7076"],"Klein MODbox":["#161618","#b9bec2"],"Ryobi LINK":["#2f3235","#a6f21c"]};
+const paint=c=>{return `--body:${c[0]};--lid:${c[1]};--latch:${c[2]}`};
+const dims=x=>x.w==null?"Dimensions not confirmed":`${x.w} W × ${x.d} D × ${x.h} H in.`;
+function rect(x,y,w,h,f,r=.25){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(r,h/4)}" style="fill:var(--${f});stroke:var(--ink);stroke-width:.12"/>`}
+/* latches, drawer pulls and wheels are fixed sizes in inches: they never scale with the box */
+const LATCH={w:1.6,h:3},PULL={w:7,h:.8},WHEEL={w:2.4,h:5.5},LID=2.2;
+function latches(x,X,Y,seam){const w=x.w,h=x.h,lw=Math.min(LATCH.w,w),lh=Math.min(LATCH.h,h),y=Math.max(Y,Math.min(Y+h-lh,seam-lh/2));
+ return (w>=16?[X+1.8,X+w-1.8-lw]:[X+(w-lw)/2]).map(a=>`<g class="clasp"><rect x="${a}" y="${y}" width="${lw}" height="${lh}" rx=".3" style="fill:var(--latch);stroke:#8b9297;stroke-width:.14"/><path d="M${a+.35} ${y+lh*.32}h${lw-.7}" style="stroke:var(--ink);stroke-width:.22"/></g>`).join("")}
+/* details seen in product photos: metal corner guards, a colored trim line at the lid seam, outlined drawer faces, boxes without front latches, door-front cabinets */
+const STYLE={"Milwaukee Packout":{guard:"#b9bec2",bin:"#1c1c1e"},"FLEX Stack Pack":{guard:"#c4c8cb",bin:"#c9cdd0"},"DeWalt ToughSystem 2.0":{trim:"#fdbb13",faceLine:"#fdbb13",bin:"#fdbb13"},"DeWalt TSTAK":{bin:"#fdbb13"},"RIDGID Pro Gear 2.0":{bin:"#f36a21"},"Klein MODbox":{noLatch:1,bin:"#ee6b14"},"Ryobi LINK":{bin:"#a6f21c"},"Kobalt CASEstack":{bin:"#3d4145"},"ToughBuilt StackTech":{bin:"#f7941d"}},DOOR=new Set(["48-22-8445"]);
+/* RIDGID boxes have rounded corners; the other systems have hard chamfers */
+const ROUND=new Set(["RIDGID Pro Gear 2.0"]);let rounded=false;
+const K=(cx,cy,x,y)=>rounded?`Q${cx} ${cy} ${x} ${y}`:`L${x} ${y}`;
+function chamTop(X,Y,w,h,c,fill){return `<path d="M${X} ${Y+h}V${Y+c}${K(X,Y,X+c,Y)}H${X+w-c}${K(X+w,Y,X+w,Y+c)}V${Y+h}Z" style="fill:${fill};stroke:var(--ink);stroke-width:.12;stroke-linejoin:miter"/>`}
+function chamBoth(X,Y,w,h,c,fill){return `<path d="M${X} ${Y+h-c}V${Y+c}${K(X,Y,X+c,Y)}H${X+w-c}${K(X+w,Y,X+w,Y+c)}V${Y+h-c}${K(X+w,Y+h,X+w-c,Y+h)}H${X+c}${K(X,Y+h,X,Y+h-c)}" style="fill:${fill};stroke:var(--ink);stroke-width:.12;stroke-linejoin:miter"/>`}
+/* drawer heights, top drawer first, for units whose drawers are not all the same */
+const DFR={"48-22-8447":[2.3,2.3,4.9],"54723MB":[1,1,2]};
+function front(x,X,Y){const w=x.w,h=x.h;rounded=ROUND.has(x.sys);const c=Math.min(rounded?1.4:.9,h*.22,w*.1),st=x.c?{}:STYLE[x.sys]||{};let s="";
+ const line=(a,y,len)=>`<path d="M${a} ${y}h${len}" style="stroke:var(--ink);stroke-width:.14;opacity:.55"/>`;
+ if(x.t=="roll"){const hd=Math.min(h*.18,5),ww=Math.min(WHEEL.w,w*.2),wh=Math.min(WHEEL.h,h*.3),top=Y+hd,end=Y+h-.7,notch=Y+h-wh-.15,lid=Math.min(LID,h*.15);
+  s+=`<path d="M${X+w*.25} ${top}V${Y+.4}H${X+w*.75}V${top}" style="fill:none;stroke:var(--ink);stroke-width:.6"/>`;
+  /* wheels sit in the two outer bottom corners, flush with the sides of the box */
+  for(const a of[X,X+w-ww]){s+=`<g class="roller">`+rect(a,Y+h-wh,ww,wh,"tire",.8);
+   for(let i=1;i<4;i++)s+=`<path d="M${a+.3} ${Y+h-wh+i*wh/4}h${ww-.6}" style="stroke:var(--tread);stroke-width:.2"/>`;s+="</g>"}
+  s+=`<path d="M${X} ${top+c}L${X+c} ${top}H${X+w-c}L${X+w} ${top+c}V${notch}H${X+w-ww-.15}V${end}H${X+ww+.15}V${notch}H${X}Z" style="fill:var(--body);stroke:var(--ink);stroke-width:.12;stroke-linejoin:round"/>`;
+  s+=chamTop(X,top,w,lid,Math.min(c,lid*.8),"var(--lid)")+latches(x,X,Y,top+lid)+line(X+w*.12,top+(notch-top)*.62,w*.76);
+  return s}
+ if(x.t=="drawer")s+=chamBoth(X,Y,w,h,c,"var(--body)");
+ if(x.t=="drawer"){const top=Math.min(1.6,h*.15),n=x.dr||1,g=(h-top-.5)/n,[face,pull]=x.dc||DRAWERS[x.sys]||["var(--lid)","var(--latch)"],pw=x.fullpull?w-3:Math.min(PULL.w,w*.6),ph=Math.min(PULL.h,g*.4);
+  s+=chamTop(X,Y,w,top,Math.min(c,top*.8),"var(--lid)");
+  const fr=DFR[x.m]&&DFR[x.m].length==n?DFR[x.m]:Array(n).fill(1),tot=fr.reduce((p,q)=>p+q,0);let y=Y+top+.25;
+  for(let i=0;i<n;i++){const g=(h-top-.5)*fr[i]/tot;
+   s+=`<rect class="face" x="${X+.9}" y="${y+.12}" width="${w-1.8}" height="${g-.24}" rx=".25" style="fill:${face};stroke:${st.faceLine||"var(--ink)"};stroke-width:${st.faceLine?.3:.16}"/><rect class="pull" x="${X+(w-pw)/2}" y="${y+g*.3}" width="${pw}" height="${ph}" rx=".25" style="fill:${pull};stroke:var(--ink);stroke-width:.1"/>`;y+=g}}
+ else if(x.t=="org"){const lh=h*.5,n=w>16?5:3,g=(w-1)/n;
+  s=`<path d="M${X} ${Y+h-c}V${Y+lh+.1}H${X+w}V${Y+h-c}${K(X+w,Y+h,X+w-c,Y+h)}H${X+c}${K(X,Y+h,X,Y+h-c)}" style="fill:var(--body);stroke:var(--ink);stroke-width:.12;stroke-linejoin:miter"/>`;
+  s+=`<path d="M${X} ${Y+lh+.1}V${Y+c}${K(X,Y,X+c,Y)}H${X+w-c}${K(X+w,Y,X+w,Y+c)}V${Y+lh+.1}Z" style="fill:var(--clear);stroke:var(--ink);stroke-width:.12;stroke-linejoin:miter"/>`;
+  s+=`<g style="${x.bin||st.bin?"--bin:"+(x.bin||st.bin):""}">`;for(let i=0;i<n;i++)s+=rect(X+.5+i*g+.12,Y+lh*.35,g-.24,lh*.65,"bin",.2);s+="</g>";
+  s+=`<path d="M${X+w*.08} ${Y+lh*.75}L${X+w*.16} ${Y+lh*.15}M${X+w*.13} ${Y+lh*.75}L${X+w*.19} ${Y+lh*.3}" style="stroke:#fff;stroke-width:.22;fill:none"/>`;
+  s+=latches(x,X,Y,Y+lh)}
+ else{const lid=Math.min(LID,h*.35);
+  s+=chamBoth(X,Y,w,h,c,"var(--body)")+chamTop(X,Y,w,lid,Math.min(c,lid*.8),"var(--lid)")+line(X+.6,Y+lid*.42,w-1.2);
+  if(DOOR.has(x.m)){s+=`<rect x="${X+1}" y="${Y+lid+.6}" width="${w-2}" height="${h-lid-1.6}" rx=".3" style="fill:var(--body);stroke:var(--ink);stroke-width:.2"/>`+`<rect x="${X+w/2-3}" y="${Y+lid+1.4}" width="6" height=".8" rx=".25" style="fill:var(--lid);stroke:var(--ink);stroke-width:.1"/>`}
+  else for(let y=Y+lid+Math.max(2.4,(h-lid)*.55);y<Y+h-.8;y+=2.4)s+=line(X+w*.12,y,w*.76);
+  if(st.trim)s+=`<rect x="${X+.1}" y="${Y+lid-.18}" width="${w-.2}" height=".36" style="fill:${st.trim}"/>`;
+  if(!st.noLatch&&!DOOR.has(x.m))s+=latches(x,X,Y,Y+lid)}
+ if(st.guard&&x.t!="org"&&x.t!="roll"){const gt=Y+Math.min(LID,h*.35)*.5,gh=h-(gt-Y)-c*.6;for(const a of[X+.12,X+w-.57])s+=`<rect class="guard" x="${a}" y="${gt}" width=".45" height="${gh}" rx=".15" style="fill:${st.guard};stroke:var(--ink);stroke-width:.08"/>`}
+ if(st.trim&&x.t=="drawer")s+=`<rect x="${X+.1}" y="${Y+Math.min(1.6,h*.15)-.18}" width="${w-.2}" height=".36" style="fill:${st.trim}"/>`;
+ return s}
+function drawing(x,full){
+ const W=Math.max(30,x.w+6),H=x.h+(full?6:1),X=(W-x.w)/2,Y=full?1:.5;
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="${paint(x.c||colorsFor(x.sys))}" role="img" aria-label="Front view of ${esc(x.n)}, ${x.w} inches wide, ${x.h} inches high">`+front(x,X,Y);
+ if(full){const y=Y+x.h+1.4,dx=X+x.w+1.2;
+  s+=`<path d="M${X} ${y}H${X+x.w}M${X} ${y-.5}v1M${X+x.w} ${y-.5}v1M${dx} ${Y}V${Y+x.h}M${dx-.5} ${Y}h1M${dx-.5} ${Y+x.h}h1" style="fill:none;stroke:var(--accent);stroke-width:.1"/>`;
+  s+=`<g style="fill:var(--fg);font:1.1px system-ui"><text x="${W/2}" y="${y+1.7}" text-anchor="middle">${x.w}" wide</text><text transform="translate(${dx+1.4} ${Y+x.h/2}) rotate(-90)" text-anchor="middle">${x.h}" high</text></g>`}
+ return s+"</svg>"}
+function colorsFor(n){return COLORS[n]||['#6b7378','#42484c','#d9dde0']}
+const fmt=v=>(+v.toFixed(2)).toString();
+const TYPES={box:'tool box',drawer:'drawer unit',org:'organizer'};
+let clr=0.5;try{const v=localStorage.getItem('fit-clr');if(v!==null)clr=+v}catch(e){}
+const fits=(b,o)=>b.h<=o-clr+1e-9;
+let FS='',FT='';
+const V=()=>B.filter(b=>(!FS||b.sys==FS)&&(!FT||b.t==FT));
+const count=o=>V().filter(b=>fits(b,o)).length;
+const svg=document.getElementById('chart');
+
+function draw(){
+  if(!svg.clientWidth)return;
+  const W=svg.clientWidth,H=svg.clientHeight,narrow=W<520,L=narrow?8:12,T=34,Bt=40,cw=(W-L*2)/OPEN.length,max=Math.max(1,V().length);
+  let s='';
+  OPEN.forEach((o,i)=>{
+    const c=count(o),bh=(H-T-Bt)*c/max,x=L+i*cw+cw*.12,w=cw*.76,y=H-Bt-bh;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${bh}" fill="${o==CUR?'#e4002b':'currentColor'}" opacity="${o==CUR?1:.86}"/>`;
+    s+=`<text x="${x+w/2}" y="${y-8}" text-anchor="middle" font-size="${narrow?12:15}" font-weight="600" fill="currentColor">${c}</text>`;
+    s+=`<text x="${x+w/2}" y="${H-Bt+20}" text-anchor="middle" font-size="${narrow?11:14}" fill="currentColor">${narrow?fmt(o):fmt(o)+'"'}</text>`;
+  });
+  s+=`<line x1="${L}" x2="${W-L}" y1="${H-Bt}" y2="${H-Bt}" stroke="currentColor" stroke-width="2"/>`;
+  s+=`<text x="${L}" y="16" font-size="13" fill="currentColor" opacity=".7">Boxes that fit (of ${max})</text>`;
+  s+=`<text x="${W-L}" y="${H-4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".7">Clear opening height</text>`;
+  svg.innerHTML=s;svg.style.color='var(--ink)';
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function render(){
+  document.querySelectorAll('.ctl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c==clr));
+  const A=V();
+  document.querySelectorAll('.hw button').forEach(b=>{const on=!!HWON[b.dataset.hw];b.setAttribute('aria-checked',on);b.querySelector('.state').textContent=on?'In design':'Removed'});
+  document.getElementById('curclear').textContent=`Current clear height: ${fmt(CUR)} in., set by the ${LIMIT}.`;
+  {const n1=A.filter(b=>fits(b,13.88)).length,n2=A.filter(b=>fits(b,14.06)).length,nc=A.filter(b=>fits(b,FRAME)).length;
+   document.getElementById('locknote').textContent=A.length?`With ${clr?fmt(clr)+' in. of':'no'} clearance, ${n1} of the ${A.length} boxes shown fit under the master locks, ${n2} under the rotary lock strikes and ${nc} at the full 15.5 in. door frame.`:''}
+  if(!A.length){document.getElementById('headline').textContent='No boxes match these filters';document.getElementById('lede').textContent='Choose another manufacturer or type.';draw();document.getElementById('stops').innerHTML='';document.getElementById('brands').innerHTML='';table();return}
+  const all=OPEN.find(o=>count(o)==A.length),cur=count(CUR),what=(FS?FS+' ':'')+(FT?{box:'tool boxes',drawer:'drawer units',org:'organizers'}[FT]:'boxes');
+  document.getElementById('headline').textContent=all==OPEN[0]?`Every one of these fits at ${fmt(all)} in.`:all?`Raising the opening to ${fmt(all)} in. fits every one of these`:`No opening up to ${fmt(OPEN.at(-1))} in. fits every one`;
+  const tallest=Math.max(...A.map(b=>b.h));
+  document.getElementById('lede').textContent=`Showing ${A.length} ${what}. At today's ${fmt(CUR)} in. clear height (${LIMIT}), ${cur} of ${A.length} fit with ${clr?fmt(clr)+' in. of clearance':'no clearance'}. ${all&&all>CUR?`At ${fmt(all)} in. all ${A.length} fit, gaining ${A.length-cur}.`:''} The tallest box is ${fmt(tallest)} in., so nothing is gained above ${fmt(tallest+clr)} in.`;
+  draw();
+  let prev=null,h='';
+  OPEN.forEach(o=>{
+    const add=A.filter(b=>fits(b,o)&&(prev===null||!fits(b,prev)));
+    const list=add.length?(prev===null?`<p class="mute">Starting point: these fit at ${fmt(o)} in. or less (up to ${fmt(o-clr)} in. tall).</p>`:'')+`<div class="bx">${add.map(b=>`<a class="bc" href="#${slug(b)}"><div class="th">${drawing({...b,sys:b.sys},false)}</div><div class="bt"><span class="mute">${esc(b.sys)}</span><strong>${esc(b.n)}</strong><span>${model(b)} · ${fmt(b.h)} in. high</span></div></a>`).join('')}</div>`:`<p class="mute">Adds nothing.</p>`;
+    h+=`<div class="stop${o==CUR?' cur':''}"><div><div class="big">${fmt(o)}"</div><div class="n">${count(o)} fit${o==CUR?' · current':''}</div></div><div><div class="n">${prev===null?'':'+'}${add.length} box${add.length==1?'':'es'}</div>${list}</div></div>`;
+    prev=o});
+  document.getElementById('stops').innerHTML=h;
+  const sys=[...new Set(A.map(b=>b.sys))].sort();
+  document.getElementById('brands').innerHTML=`<thead><tr><th>Brand</th>${OPEN.map(o=>`<th class="${o==CUR?'cur':''}">${fmt(o)}"</th>`).join('')}</tr></thead><tbody>`+
+   sys.map(s=>{const bs=A.filter(b=>b.sys==s);return `<tr><td>${esc(s)}</td>${OPEN.map(o=>{const c=bs.filter(b=>fits(b,o)).length;return `<td class="${o==CUR?'cur ':''}${c==bs.length?'all':''}">${c}/${bs.length}</td>`}).join('')}</tr>`}).join('')+'</tbody>';
+  table();
+}
+function table(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const rows=V().filter(b=>(!q||(b.n+' '+b.m+' '+b.sys).toLowerCase().includes(q)));
+  document.getElementById('all').innerHTML=`<thead><tr><th>Box</th><th>Type</th><th>Height</th>${OPEN.map(o=>`<th class="${o==CUR?'cur':''}">${fmt(o)}"</th>`).join('')}</tr></thead><tbody>`+
+   (rows.length?rows.map(b=>`<tr data-s="${slug(b)}"><td><div class="tb"><div class="th">${drawing(b,false)}</div><div><a class="go" href="#${slug(b)}">${esc(b.sys)} ${esc(b.n)}</a> <span class="mute">${model(b)}</span></div></div></td><td>${TYPES[b.t]||esc(b.t)}</td><td>${fmt(b.h)}"</td>${OPEN.map(o=>`<td class="${o==CUR?'cur ':''}${fits(b,o)?'y">●':'x">○'}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${OPEN.length+3}" class="mute">No boxes match.</td></tr>`)+'</tbody>';
+}
+const sel=document.getElementById('sys');
+[...new Set(B.map(b=>b.sys))].sort().forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;sel.append(o)});
+document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clr=+b.dataset.c;try{localStorage.setItem('fit-clr',clr)}catch(err){}render()});
+document.getElementById('q').addEventListener('input',table);
+document.querySelector('.hw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HWON[b.dataset.hw]=!HWON[b.dataset.hw];try{localStorage.setItem('fit-hw',JSON.stringify(HWON))}catch(err){}setCur();render();if(cur)showBox(cur)});
+sel.addEventListener('change',()=>{FS=sel.value;render()});document.getElementById('ft').addEventListener('change',e=>{FT=e.target.value;render()});
+document.getElementById('all').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-s]');if(tr)location.hash=tr.dataset.s});
+const det=document.getElementById('detail'),MAIN=[...document.querySelectorAll('body > header.band, body > section.band:not(#detail)')];
+let cur=null,keepY=0;window.current=()=>cur;
+function showBox(b){
+  cur=b;document.getElementById('dsys').textContent=b.sys+' · '+(TYPES[b.t]||b.t);document.getElementById('dname').textContent=b.n;
+  document.getElementById('draw').innerHTML=drawing(b,true);document.getElementById('cap').textContent='Front view drawn to scale from the published width and height.';
+  const low=OPEN.find(o=>fits(b,o)),link=/^https:\/\//.test(b.ds)?`<a href="${esc(b.ds)}" target="_blank" rel="noopener">${esc(new URL(b.ds).hostname.replace(/^www\./,""))} ↗</a>`:'Not available';
+  document.getElementById('dspec').innerHTML=`<dl class="spec"><dt>Model</dt><dd>${esc(b.m)}</dd><dt>Width</dt><dd>${fmt(b.w)} in.</dd><dt>Depth</dt><dd>${fmt(b.d)} in.</dd><dt>Height</dt><dd>${fmt(b.h)} in.</dd>${b.dr?`<dt>Drawers</dt><dd>${b.dr}</dd>`:''}<dt>Product page</dt><dd>${link}</dd></dl>
+   <h2 style="font-size:22px;margin-top:26px">Openings it fits</h2><p class="mute" style="margin:4px 0 0;font-size:14px">With ${clr?fmt(clr)+' in. of':'no'} clearance above the box. ${low?`Smallest opening: ${fmt(low)} in.`:'Too tall for every opening shown.'}</p>
+   <div class="fitrow">${OPEN.map(o=>`<span class="${fits(b,o)?'y':''}${o==CUR?' cur':''}">${fmt(o)}" ${fits(b,o)?'●':'○'}</span>`).join('')}</div>
+   <p class="mute" style="font-size:14px;margin-top:10px">The red outline marks today's ${fmt(CUR)} in. clear height (${LIMIT}).</p>`;
+  if(window.view3d)window.view3d(b)}
+function route(){
+  const h=location.hash.slice(1),b=h.startsWith('box-')&&B.find(x=>slug(x)==h);
+  if(b){if(det.hidden)keepY=scrollY;MAIN.forEach(e=>e.hidden=true);det.hidden=false;showBox(b);scrollTo(0,0);document.getElementById('dname').focus?.()}
+  else if(!det.hidden){det.hidden=true;MAIN.forEach(e=>e.hidden=false);cur=null;if(window.view3d)window.view3d(null);scrollTo(0,keepY)}}
+document.getElementById('back').addEventListener('click',()=>{location.hash=''});
+addEventListener('hashchange',route);
+render();route();
+}
+</script>
+<script type="module">
+
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const $=i=>document.getElementById(i),st=$("stage3");
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const mv=(v,goal,step)=>v+Math.sign(goal-v)*Math.min(step,Math.abs(goal-v));
+// materials
+const M=(color,rough=0.55,metal=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,envMapIntensity:0.6,...extra});
+const red=M(0xcf1d2c,0.5,0,{side:THREE.DoubleSide}), redD=M(0xa8141f,0.6), blk=M(0x1e1e1e,0.55), blkD=M(0x0b0b0b,0.9), rim=M(0x2e2e2e,0.5), lidIn=M(0x2f2f2f,0.8), ribS=M(0x8c8c8c,0.4,1);
+const rub=M(0x121212,0.95), steel=M(0xe4e4e4,0.22,1,{envMapIntensity:1.2}), white=M(0xf4f4f4,0.5);
+const alu=M(0xd2d5d8,0.42,0.55,{envMapIntensity:1.4}), aluRib=M(0xb4b8bc,0.5,0.5,{envMapIntensity:1.2}); // brushed aluminium corner inserts
+
+// chamfered block helpers (hard chamfers, no soft radii)
+function cham(w,d,c,cc=false){const s=new THREE.Shape(),x=w/2,z=d/2;c=Math.min(c,x*0.9,z*0.9);
+  const K=(cx,cz,px,pz)=>cc?s.quadraticCurveTo(cx,cz,px,pz):s.lineTo(px,pz);   // cc: concave scooped corners
+  s.moveTo(-x+c,-z);s.lineTo(x-c,-z);K(x-c,-z+c,x,-z+c);s.lineTo(x,z-c);K(x-c,z-c,x-c,z);s.lineTo(-x+c,z);K(-x+c,z-c,-x,z-c);s.lineTo(-x,-z+c);K(-x+c,-z+c,-x+c,-z);return s}
+function block(w,d,h,c,e,mat,inset=0,o={}){
+  const s=cham(w-2*e,d-2*e,Math.max(c-e*0.4,0.02),o.concave);
+  if(inset){const hs=cham(w-2*inset+2*e,d-2*inset+2*e,o.holeC??c*0.9);s.holes.push(new THREE.Path(hs.getPoints()))}
+  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(h-2*e,0.01),bevelEnabled:e>0,bevelThickness:e,bevelSize:e,bevelSegments:1,curveSegments:o.concave?10:1});
+  g.rotateX(-Math.PI/2);g.translate(0,e,0);
+  const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
+function box(w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.castShadow=m.receiveShadow=true;return m}
+const at=(m,x,y,z,parent)=>{m.position.set(x,y,z);parent.add(m);return m};
+
+/* ===== Milwaukee PACKOUT Tool Box 48-22-8424 ===== */
+function buildToolbox(){
+const W=22.1,D=16.2,HB=4.3;
+const root=new THREE.Group();
+
+// ---------- body ----------
+at(block(20.9,15.2,HB,1.7,0.12,red,0.42,{concave:true,holeC:2.1}),0,0,0,root); // hollow tub; scooped corners form hand holes behind the posts
+at(block(20.06,14.36,0.22,2.1,0.02,red,0.45),0,3.72,0,root);      // inner rim ledge
+at(block(20.2,14.5,0.35,0.3,0.04,redD),0,0.05,0,root);          // interior floor
+for(const x of [-3.2,3.2])for(const z of [-3,3]) at(block(3.4,2.4,0.12,0.3,0.03,red),x,0.4,z,root); // floor pads
+function rrect(w,h,r){const s=new THREE.Shape(),x=w/2,y=h/2;
+  s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);
+  s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s}
+const postG=new THREE.ExtrudeGeometry(rrect(1.25,0.62,0.2),{depth:2.5,bevelEnabled:false,curveSegments:8});postG.rotateX(-Math.PI/2);
+for(const sx of [-1,1])for(const sz of [-1,1]){                 // metal-reinforced corners
+  const cx=sx*(W/2-0.85),cz=sz*(D/2-0.85);
+  at(block(1.7,1.7,1.0,0.45,0.1,red),cx,0,cz,root);
+  at(block(1.7,1.7,2.1,0.45,0.1,red),cx,3.5,cz,root);               // tall top cap rises up the lid corner
+  at(box(0.6,0.7,0.06,redD),cx,4.75,sz*(D/2+0.01),root);at(box(0.06,0.7,0.6,redD),sx*(W/2+0.01),4.75,cz,root); // cap panels
+  for(const [y,mat,r] of [[0.5,steel,0.19],[5.2,blkD,0.13]]){const sc=new THREE.Mesh(new THREE.CylinderGeometry(r,r,0.06,16),mat);sc.rotation.x=Math.PI/2;at(sc,cx-sx*0.1,y,sz*(D/2+0.02),root)}
+  const p=new THREE.Group();p.rotation.y=Math.atan2(sz,sx);       // flat face on the 45° diagonal
+  const pm=new THREE.Mesh(postG,alu);pm.castShadow=true;p.add(pm);
+  for(const f of [-1,1])for(const gx of [-0.2,0.2]) at(box(0.05,2.5,0.03,aluRib),gx,1.25,f*0.315,p); // vertical striations
+  at(p,sx*(W/2-0.62),1.0,sz*(D/2-0.62),root);
+}
+for(const sx of [-1,1]){                                         // smooth end wall
+  for(const z of [-2.6,2.6]) at(box(0.03,3.6,0.08,redD),sx*10.46,2.0,z,root);           // shallow vertical seams on a smooth end
+  for(let z=-5.6;z<=5.61;z+=0.32) at(box(0.06,0.22,0.1,redD),sx*10.46,HB-0.25,z,root);   // cleat teeth along the top edge
+}
+for(const sz of [-1,1]){                                         // wall ribs + rims, front and back
+  for(const x of [-4.7,4.7]) at(box(0.32,3.5,0.16,red),x,2.05,sz*7.66,root);
+  at(box(17.2,0.38,0.18,red),0,HB-0.45,sz*7.67,root);
+  at(box(17.2,0.3,0.18,red),0,0.3,sz*7.67,root);
+}
+at(box(8.8,2.7,0.03,redD),0,2.15,7.62,root);                     // recessed centre panel
+const hole=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.06,28),blkD);hole.rotation.x=Math.PI/2;at(hole,0,2.95,7.65,root);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.09,8,28),red);at(ring,0,2.95,7.66,root);
+// front handle: finger pocket, chamfered red mounts, rubber grip with grooves
+at(box(5.6,1.5,0.03,M(0x6e0b14,0.8)),0,1.35,7.64,root);
+at(box(6.4,0.22,0.5,red),0,2.18,7.83,root);                       // lip over the handle
+const gG=new THREE.ExtrudeGeometry(rrect(0.62,0.82,0.28),{depth:4.6,bevelEnabled:true,bevelThickness:0.12,bevelSize:0.06,bevelSegments:3,curveSegments:8});
+gG.center();gG.rotateY(Math.PI/2);
+const grip=new THREE.Mesh(gG,rub);grip.castShadow=true;at(grip,0,1.35,8.12,root);
+for(let x=-2.0;x<=2.01;x+=0.25) at(box(0.06,0.6,0.04,blkD),x,1.35,8.5,root);   // grooves
+for(const x of [-2.95,2.95]) at(block(0.85,0.95,1.5,0.3,0.08,red),x,0.6,7.95,root);
+
+// latches: lever hinged at its top on the body; steel wire bail hangs from the lever and hooks the lid
+const latches=[];
+function bailGeo(H){
+  const P=[[-0.78,0,-0.32],[-0.78,0,0],[-0.78,H,0],[0.78,H,0],[0.78,0,0],[0.78,0,-0.32]].map(a=>new THREE.Vector3(...a));
+  const pts=[P[0]];
+  for(let i=1;i<P.length-1;i++){const p=P[i],a=P[i-1].clone().sub(p).normalize(),b=P[i+1].clone().sub(p).normalize();
+    const pa=p.clone().addScaledVector(a,0.16),pb=p.clone().addScaledVector(b,0.16);
+    pts.push(pa,pa.clone().add(pb).multiplyScalar(0.5).lerp(p,0.4),pb)}
+  pts.push(P[P.length-1]);
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),90,0.075,10,false)}
+const bg=bailGeo(2.7);
+for(const lx of [-7.35,7.35]){
+  at(box(1.95,2.3,0.03,M(0x8e101a,0.75)),lx,3.1,7.62,root);                       // latch pocket
+  for(const s of [-1,1]) at(block(0.28,0.55,2.4,0.08,0.04,red),lx+s*1.08,1.9,7.85,root); // red guide walls
+  const L=new THREE.Group();L.position.set(lx,4.1,7.85);root.add(L);
+  at(block(1.7,0.38,1.9,0.15,0.05,blk),0,-1.9,0,L);
+  for(let x=-0.6;x<=0.61;x+=0.3) at(box(0.18,0.28,0.42,blk),x,0.06,0,L);            // hinge comb along the top
+  at(box(0.95,0.6,0.05,rim),0,-0.55,0.21,L);                                         // raised pad
+  for(const y of [-1.5,-1.3,-1.1]) at(box(1.45,0.09,0.06,rim),0,y,0.21,L);            // grip ridges
+  const B=new THREE.Group();B.position.set(0,-0.75,0.27);L.add(B);
+  const b=new THREE.Mesh(bg,steel);b.castShadow=true;B.add(b);latches.push({L,B});
+}
+// interior: a stepped three-pocket black bin at each end, open floor in the middle
+function binShape(a,b,dx,dz,m){const P=[[-a,-b],[a-dx,-b],[a-dx,-b+dz*0.55],[a,-b+dz],[a,b-dz],[a-dx,b-dz*0.55],[a-dx,b],[-a,b]];
+  const s=new THREE.Shape();P.forEach(([x,y],i)=>i?s.lineTo(x*m,y):s.moveTo(x*m,y));s.closePath();return s}
+const grey=M(0x474747,0.6,0,{side:THREE.DoubleSide});blk.side=THREE.DoubleSide;blkD.side=THREE.DoubleSide;
+function ext(shape,h,mat){const g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
+for(const sx of [-1,1]){const bx=sx*7.6;
+  const wall=binShape(1.9,5.4,0.7,1.5,sx);wall.holes.push(new THREE.Path(binShape(1.75,5.25,0.7,1.5,sx).getPoints()));
+  at(ext(wall,3.4,blk),bx,0.5,0,root);
+  at(ext(binShape(1.9,5.4,0.7,1.5,sx),0.1,blkD),bx,0.5,0,root);
+  const lip=binShape(1.98,5.48,0.7,1.5,sx);lip.holes.push(new THREE.Path(binShape(1.72,5.22,0.7,1.5,sx).getPoints()));
+  at(ext(lip,0.1,grey),bx,3.9,0,root);
+  for(const z of [-1.8,1.8]){at(box(3.5,2.9,0.1,blk),bx,2.05,z,root);at(box(3.5,0.08,0.14,grey),bx,3.5,z,root)}
+}
+
+// ---------- lid ----------
+const PY=HB+0.25,PZ=-(D/2-0.05);
+const pivot=new THREE.Group();pivot.position.set(0,PY,PZ);root.add(pivot);
+const lid=new THREE.Group();lid.position.set(0,-0.25,-PZ);pivot.add(lid);
+const LH=2.2,LT=LH;
+// lid = solid base + 3/4" deep top layer with the stacking pockets cut through it
+const PD=0.75,LB=LH-PD;
+at(block(21.6,15.9,LB,0.5,0.15,blk),0,0,0,lid);
+at(block(21.6,15.9,0.6,0.5,0,blk,0.45),0,LB-0.3,0,lid);           // fills the seam between base and top layer
+const pk=[];
+for(const s of [-1,1]){
+  const X=(a,b)=>s>0?[a,b]:[-b,-a];
+  pk.push([...X(1.5,5.6),-7.1,-2.9,1],[...X(6.0,9.9),-7.1,-2.9,1],[...X(1.5,9.9),-2.4,1.7,0],[...X(1.5,5.6),2.2,6.6,1],[...X(6.0,9.9),2.2,6.6,1]);
+  at(box(0.18,0.6,8.5,rim),s*10.88,1.15,0,lid);                    // lid end grips
+}
+pk.push([-0.85,0.85,-7.2,6.6,0]);
+for(let x=-7.8;x<=7.81;x+=2.6){const r=at(box(0.6,0.4,0.6,blk),x,LH-0.55,-7.75,lid);r.rotation.x=0.45} // ribs over the back edge                                  // centre channel
+{const e=0,s=cham(21.6,15.9,0.5);          // square-cornered, straight-walled pockets
+ for(const [x0,x1,z0,z1] of pk){const h=cham(x1-x0,z1-z0,0.001);
+   s.holes.push(new THREE.Path(h.getPoints().map(p=>new THREE.Vector2(p.x+(x0+x1)/2,p.y-(z0+z1)/2))))}
+ const g=new THREE.ExtrudeGeometry(s,{depth:PD,bevelEnabled:false,curveSegments:1});
+ g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,blk);m.castShadow=m.receiveShadow=true;at(m,0,LB+e,0,lid)}
+for(const [x0,x1,z0,z1,tab] of pk){const w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
+  at(box(w-0.3,0.02,d-0.3,blkD),cx,LB+0.01,cz,lid);                // darker pocket floor
+  if(tab) at(box(Math.min(1.5,w*0.4),0.3,0.5,blk),cx,LB+0.15,z0+0.4,lid);  // stacking catch
+}
+at(box(1.4,0.35,13.5,blk),0,LB+0.17,-0.3,lid);                     // channel is shallower
+const badge=at(box(3.4,0.04,1.5,red),5.8,LB+0.03,-0.35,lid);badge.rotation.y=0.12;
+const sw=at(box(2.5,0.045,0.12,white),5.8,LB+0.035,-0.45,lid);sw.rotation.y=0.38;
+at(box(3.4,1.3,0.3,blk),-3.6,1.15,7.98,lid);                      // front vent block, left of the lock point
+for(let x=-4.85;x<=-2.34;x+=0.5) at(box(0.16,0.95,0.06,blkD),x,1.15,8.15,lid);
+for(const lx of [-7.35,7.35]) at(box(1.9,0.34,0.85,blk),lx,1.95,7.72,lid).userData.noTaper=1; // latch keepers
+// taper the whole lid: every wall leans in ~0.6" from bottom edge to top
+{const T=0.2;for(const m of [...lid.children]){if(!m.isMesh||m.userData.noTaper)continue;
+  m.updateMatrix();const g=m.geometry.clone();g.applyMatrix4(m.matrix);const P=g.attributes.position;
+  for(let i=0;i<P.count;i++){const x=Math.abs(P.getX(i)),z=Math.abs(P.getZ(i)),y=P.getY(i);
+    const dist=Math.min(10.8-x,7.95-z,(18.25-x-z)/1.414),w=Math.min(1,Math.max(0,1-dist/0.4)); // outer walls lean; pocket walls stay vertical
+    const t=w*Math.min(1,Math.max(0,y/LH))+(1-w)*(y>0?1:0);P.setX(i,P.getX(i)*(1-T*t/10.8));P.setZ(i,P.getZ(i)*(1-T*t/7.95))}
+  g.computeVertexNormals();m.geometry=g;m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.set(1,1,1)}}
+// lid underside: seal tongue, three raised panels, ribs, TICK boss, screw bosses
+at(block(19.9,14.2,0.35,1.6,0.04,lidIn,0.3),0,-0.35,0,lid);
+at(block(9.4,12.6,0.14,0.9,0.03,lidIn),0,-0.14,0,lid);
+for(const s of [-1,1]){at(block(4.0,12.6,0.14,0.7,0.03,lidIn),s*7.55,-0.14,0,lid);
+  at(box(0.22,0.26,13.2,lidIn),s*5.05,-0.13,0,lid);}
+{const c=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,0.12,40),lidIn);at(c,0,-0.2,0.3,lid);
+ const r=new THREE.Mesh(new THREE.TorusGeometry(1.35,0.06,8,40),rim);r.rotation.x=Math.PI/2;at(r,0,-0.26,0.3,lid);
+ for(const [x,z] of [[-0.75,-0.45],[0.75,-0.45],[-0.75,1.05],[0.75,1.05]]){const d=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.04,14),blkD);at(d,x,-0.27,z,lid)}}
+for(const [x,z] of [[-7.55,-5.2],[-7.55,-1.6],[-7.55,2],[-7.55,5.2],[7.55,-5.2],[7.55,-1.6],[7.55,2],[7.55,5.2],[-3.4,-5.6],[3.4,-5.6],[-3.4,5.6],[3.4,5.6],[-1.4,-5.8],[1.4,5.8]]){
+  const d=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.04,14),blkD);at(d,x,-0.16,z,lid)}
+for(const x of [-7.5,-2.5,2.5,7.5]){                              // hinge knuckles on the lid
+  const k=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,1.9,20),blk);k.rotation.z=Math.PI/2;k.castShadow=true;at(k,x,0.25,PZ,lid)}
+for(const x of [-5,0,5]){                                         // hinge knuckles on the body
+  const k=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,2.4,20),red);k.rotation.z=Math.PI/2;k.castShadow=true;at(k,x,PY,PZ,root)}
+
+let open=0,openT=0;
+return {root,target:3.2,dist:[16,110],views:{iso:[27,19,33],front:[0,5,46],side:[46,5,0],top:[0,50,0.01],back:[-10,16,-42]},
+ buttons:[{label:()=>openT?'Close lid':'Open lid',pressed:()=>!!openT,click:()=>{openT=openT?0:1}}],
+ tick(step){open=mv(open,openT,step*1.4);
+  const k=sm(open/0.4);for(const {L,B} of latches){L.rotation.x=-1.35*k;B.rotation.x=(Math.PI*0.97+1.35)*k}
+  pivot.rotation.x=-sm((open-0.25)/0.75)*1.92}}
+}
+
+/* ===== Milwaukee PACKOUT 2-Drawer Tool Box 48-22-8442 ===== */
+function buildDrawer(fr=[1,1]){
+blk.side=THREE.DoubleSide;blkD.side=THREE.DoubleSide;
+const hole=M(0x160709,0.95);
+function rrect(w,h,r){const s=new THREE.Shape(),x=w/2,y=h/2;
+  s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);
+  s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s}
+function tube(P,r){const pts=[P[0]];
+  for(let i=1;i<P.length-1;i++){const p=P[i],a=P[i-1].clone().sub(p).normalize(),b=P[i+1].clone().sub(p).normalize();
+    const pa=p.clone().addScaledVector(a,0.22),pb=p.clone().addScaledVector(b,0.22);
+    pts.push(pa,pa.clone().add(pb).multiplyScalar(0.5).lerp(p,0.4),pb)}
+  pts.push(P[P.length-1]);
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),160,r,10,false)}
+
+const W=22.2,D=16.3,HB=11.9,H=14.3;
+const root=new THREE.Group();
+
+// ---------- shell ----------
+at(block(20.9,15.2,HB,1.7,0.12,red,0,{concave:true}),0,0,0,root);   // body; scooped corners form hand holes behind the posts
+const FZ=7.6;                                                       // front face of the shell
+const slots=[];{const n=fr.length,av=10.1-0.3*(n-1),tot=fr.reduce((a,b)=>a+b,0);let y=1.4;for(const f of fr){const h=av*f/tot;slots.unshift([y,y+h]);y+=h+0.3}slots.reverse()} // drawer openings (y bottom, y top), bottom first
+for(const [y0,y1] of slots) at(box(16.8,y1-y0,0.02,hole),0,(y0+y1)/2,FZ+0.01,root);   // dark cavity behind each drawer
+// front frame around the drawers
+for(const sx of [-1,1]) at(box(0.35,HB-1.0,0.5),sx*8.575,(HB+1.0)/2,FZ+0.25,root).material=red;
+for(const [y0,y1] of [[1.0,1.4],...slots.slice(0,-1).map(([a,b])=>[b,b+0.3]),[11.5,11.9]]) at(box(17.5,y1-y0,0.5,red),0,(y0+y1)/2,FZ+0.25,root);
+// sides: smooth with two shallow vertical seams; back: one framed panel
+for(const sx of [-1,1]) for(const z of [-2.6,2.6]) at(box(0.03,9.6,0.08,redD),sx*10.46,6.2,z,root);
+for(const [w,h,x,y] of [[15,0.08,0,1.6],[15,0.08,0,11.0],[0.08,9.4,-7.5,6.3],[0.08,9.4,7.5,6.3]]) at(box(w,h,0.03,redD),x,y,-7.61,root);
+// base: front platform carrying the security-bar pivots and the slot it slides into
+at(block(9.6,1.95,0.95,0.25,0.06,red),0,0,8.5,root);
+at(box(5.6,0.45,0.02,hole),0,0.46,9.49,root);
+for(const sx of [-1,1]) at(block(0.5,0.9,1.1,0.12,0.05,red),sx*2.85,0.05,8.98,root);
+for(const x of [-5.4,5.4]) at(box(2.2,0.25,0.02,hole),x,0.2,7.62,root);   // cleat recesses
+
+// ---------- corners: short red foot caps, tall 45° aluminium posts ----------
+const PH=9.9;
+const postG=new THREE.ExtrudeGeometry(rrect(1.25,0.62,0.2),{depth:PH,bevelEnabled:false,curveSegments:8});postG.rotateX(-Math.PI/2);
+for(const sx of [-1,1])for(const sz of [-1,1]){
+  const cx=sx*(W/2-0.85),cz=sz*(D/2-0.85);
+  at(block(1.7,1.7,1.6,0.45,0.1,red),cx,0,cz,root);
+  at(block(1.7,1.7,0.45,0.45,0.06,red),cx,HB-0.45,cz,root);
+  const sc=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.06,16),steel);sc.rotation.x=Math.PI/2;at(sc,cx-sx*0.1,0.7,sz*(D/2+0.02),root);
+  const p=new THREE.Group();p.rotation.y=Math.atan2(sz,sx);
+  const pm=new THREE.Mesh(postG,alu);pm.castShadow=true;p.add(pm);
+  for(const f of [-1,1])for(const gx of [-0.2,0.2]) at(box(0.05,PH,0.03,aluRib),gx,PH/2,f*0.315,p);
+  at(p,sx*(W/2-0.62),1.6,sz*(D/2-0.62),root);
+}
+
+// ---------- drawers ----------
+const TRAVEL=11.5, drawers=[];
+const handleG=new THREE.ExtrudeGeometry(rrect(0.36,0.5,0.14),{depth:7.4,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.04,bevelSegments:2,curveSegments:6});
+handleG.center();handleG.rotateY(Math.PI/2);
+slots.forEach(([y0,y1],i)=>{
+  const g=new THREE.Group();g.position.y=y0;root.add(g);
+  const mid=new THREE.Group();g.add(mid);                              // middle slide member travels half as far
+  const dr=new THREE.Group();g.add(dr);
+  const fh=y1-y0-0.06;
+  at(block(16.7,0.45,fh,0.12,0.05,red),0,0.03,FZ+0.24,dr);           // drawer front
+  at(box(4.6,fh-0.3,0.03,redD),0,fh/2,FZ+0.475,dr);                    // centre channel for the bar
+  at(box(5.6,0.35,0.3,red),0,fh-1.55,FZ+0.58,dr);                      // ledge under the handle
+  const hm=new THREE.Mesh(handleG,rub);hm.castShadow=true;at(hm,0,fh-0.95,FZ+0.75,dr);
+  for(let x=-3.2;x<=3.21;x+=0.22) at(box(0.06,0.24,0.04,blkD),x,fh-1.05,FZ+0.98,dr);   // ribbed grip
+  if(i===slots.length-1){at(box(3.1,Math.min(1.5,fh-1.6),0.04,M(0xe2343f,0.45)),6.0,fh-1.3,FZ+0.48,dr);
+    const sw=at(box(2.2,0.08,0.03,white),6.0,fh-1.35,FZ+0.51,dr);sw.rotation.z=0.2}
+  // tray, floor and dividers
+  const th=Math.min(4.55,fh-0.5),dh=Math.max(0.6,th-0.95);
+  at(block(16.9,13.0,th,0.2,0.03,red,0.3),0,0.15,FZ-6.5,dr);
+  at(box(16.4,0.1,12.5,redD),0,0.22,FZ-6.5,dr);
+  for(const x of [-2.8,2.8]) at(box(0.1,dh,12.3,blk),x,0.25+dh/2,FZ-6.5,dr);
+  at(box(16.3,dh,0.1,blk),0,0.25+dh/2,FZ-6.5,dr);
+  // ball-bearing slides: drawer member on the tray, middle member between
+  for(const sx of [-1,1]){at(box(0.06,0.55,12.6,steel),sx*8.5,Math.min(2.3,th*0.5),FZ-6.6,dr);at(box(0.06,0.7,12.6,ribS),sx*8.56,Math.min(2.3,th*0.5),FZ-6.8,mid)}
+  drawers.push({dr,mid,t:0,goal:0});
+});
+
+// ---------- security bar ----------
+const BH=12.15, BY=0.48, BZ=8.98;
+const barG=tube([[-2.6,0,0],[-2.25,0,0],[-2.25,BH,0],[2.25,BH,0],[2.25,0,0],[2.6,0,0]].map(a=>new THREE.Vector3(...a)),0.1);
+const bar=new THREE.Group();bar.position.set(0,BY,BZ);root.add(bar);
+const barM=new THREE.Mesh(barG,steel);barM.castShadow=true;bar.add(barM);
+
+// ---------- fixed lid ----------
+const LH=2.4,PD=0.75,LB=LH-PD;
+const lid=new THREE.Group();lid.position.y=HB;root.add(lid);
+at(block(21.6,15.9,LB,0.5,0.15,blk),0,0,0,lid);
+at(block(21.6,15.9,0.6,0.5,0,blk,0.45),0,LB-0.3,0,lid);
+const pk=[];
+for(const s of [-1,1]){
+  const X=(a,b)=>s>0?[a,b]:[-b,-a];
+  pk.push([...X(1.5,5.6),-7.1,-2.9,1],[...X(6.0,9.9),-7.1,-2.9,1],[...X(1.5,9.9),-2.4,1.7,0],[...X(1.5,5.6),2.2,6.6,1],[...X(6.0,9.9),2.2,6.6,1]);
+  at(box(0.2,0.7,8.5,rim),s*10.88,1.2,0,lid);                                 // end carry grips
+  for(let z=-3.6;z<=3.61;z+=0.4) at(box(0.12,0.4,0.16,blkD),s*10.98,1.05,z,lid);
+  const dot=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.06,14),red);dot.rotation.x=Math.PI/2;at(dot,s*9.9,0.75,7.97,lid);
+}
+pk.push([-0.85,0.85,-7.1,6.6,0]);
+{const s=cham(21.6,15.9,0.5);
+ for(const [x0,x1,z0,z1] of pk){const h=cham(x1-x0,z1-z0,0.001);
+   s.holes.push(new THREE.Path(h.getPoints().map(p=>new THREE.Vector2(p.x+(x0+x1)/2,p.y-(z0+z1)/2))))}
+ const g=new THREE.ExtrudeGeometry(s,{depth:PD,bevelEnabled:false,curveSegments:1});
+ g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,blk);m.castShadow=m.receiveShadow=true;at(m,0,LB,0,lid)}
+for(const [x0,x1,z0,z1,tab] of pk){const w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
+  at(box(w-0.3,0.02,d-0.3,blkD),cx,LB+0.01,cz,lid);
+  if(tab) at(box(Math.min(1.5,w*0.4),0.3,0.5,blk),cx,LB+0.15,z0+0.4,lid);
+}
+at(box(1.4,0.35,13.5,blk),0,LB+0.17,-0.3,lid);
+const badge=at(box(3.4,0.04,1.5,red),5.8,LB+0.03,-0.35,lid);badge.rotation.y=0.12;
+const bsw=at(box(2.5,0.045,0.12,white),5.8,LB+0.035,-0.45,lid);bsw.rotation.y=0.38;
+for(let x=-8.4;x<=8.41;x+=2.1) at(box(1.8,1.3,0.3,blk),x,0.95,-7.95,lid);     // segmented back face
+at(box(1.9,0.75,1.5,red),0,0.75,8.35,lid).userData.noTaper=1;                // red bar catch at the front
+at(box(0.9,0.2,0.05,hole),0,0.75,9.11,lid).userData.noTaper=1;
+// taper: outer walls lean in ~0.6" toward the top; pocket walls stay vertical
+{const T=0.2;for(const m of [...lid.children]){if(!m.isMesh||m.userData.noTaper)continue;
+  m.updateMatrix();const g=m.geometry.clone();g.applyMatrix4(m.matrix);const P=g.attributes.position;
+  for(let i=0;i<P.count;i++){const x=Math.abs(P.getX(i)),z=Math.abs(P.getZ(i)),y=P.getY(i);
+    const dist=Math.min(10.8-x,7.95-z,(18.25-x-z)/1.414),w=Math.min(1,Math.max(0,1-dist/0.4));
+    const t=w*Math.min(1,Math.max(0,y/LH))+(1-w)*(y>0?1:0);
+    P.setX(i,P.getX(i)*(1-T*t/10.8));P.setZ(i,P.getZ(i)*(1-T*t/7.95))}
+  g.computeVertexNormals();m.geometry=g;m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.set(1,1,1)}}
+
+let barT=0,barGoal=0;const NAMES={1:['Drawer'],2:['Bottom drawer','Top drawer'],3:['Bottom drawer','Middle drawer','Top drawer'],4:['Drawer 4','Drawer 3','Drawer 2','Drawer 1']};
+return {root,target:7,dist:[22,130],views:{iso:[30,24,40],front:[0,9,54],side:[54,9,0],top:[0,62,0.01],back:[-12,20,-50]},
+ buttons:[
+  {label:()=>barGoal?'Lock bar':'Unlock bar',pressed:()=>!!barGoal,click:()=>{if(barGoal){barGoal=0;drawers.forEach(d=>d.goal=0)}else barGoal=1}},
+  ...drawers.map((d,i)=>({label:()=>NAMES[drawers.length][i]||'Drawer '+(drawers.length-i),pressed:()=>!!d.goal,click:()=>{d.goal=d.goal?0:1;if(d.goal)barGoal=1}})).reverse()],
+ tick(step){const allShut=drawers.every(d=>d.t<1e-4);
+  if(barGoal===1||allShut)barT=mv(barT,barGoal,step*0.9);
+  for(const d of drawers){if(d.goal===0||barT>=1)d.t=mv(d.t,d.goal,step*1.1);const z=TRAVEL*sm(d.t);d.dr.position.z=z;d.mid.position.z=z*0.5}
+  bar.rotation.x=sm(barT/0.5)*Math.PI/2;bar.position.z=BZ-11.3*sm((barT-0.5)/0.5)}}
+}
+
+/* ===== the rest of the PACKOUT line: one parametric builder, sized from the catalog's published W x D x H ===== */
+const clr=new THREE.MeshPhysicalMaterial({color:0xeaf3f7,roughness:0.06,metalness:0,transparent:true,opacity:0.3,side:THREE.DoubleSide,envMapIntensity:1.2,depthWrite:false});
+const clrEdge=M(0xc9d6dc,0.2,0,{transparent:true,opacity:0.55});
+function RR(w,h,r){const s=new THREE.Shape(),x=w/2,y=h/2;
+  s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);
+  s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s}
+let BAIL=null;
+function bailWire(){if(BAIL)return BAIL;const H=2.7;
+  const P=[[-0.78,0,-0.32],[-0.78,0,0],[-0.78,H,0],[0.78,H,0],[0.78,0,0],[0.78,0,-0.32]].map(a=>new THREE.Vector3(...a));
+  const pts=[P[0]];
+  for(let i=1;i<P.length-1;i++){const p=P[i],a=P[i-1].clone().sub(p).normalize(),b=P[i+1].clone().sub(p).normalize();
+    const pa=p.clone().addScaledVector(a,0.16),pb=p.clone().addScaledVector(b,0.16);pts.push(pa,pa.clone().add(pb).multiplyScalar(0.5).lerp(p,0.4),pb)}
+  pts.push(P[P.length-1]);return BAIL=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),90,0.075,10,false)}
+// lever latch with a steel wire bail; y = lever hinge height, z = front face
+function packLatch(root,x,y,z,s=1){
+  const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);root.add(g);
+  at(box(1.95,2.3,0.03,M(0x8e101a,0.75)),0,-1.0,-0.23,g);
+  for(const k of [-1,1]) at(block(0.28,0.55,2.4,0.08,0.04,red),k*1.08,-2.2,0,g);
+  const L=new THREE.Group();g.add(L);
+  at(block(1.7,0.38,1.9,0.15,0.05,blk),0,-1.9,0,L);
+  for(let a=-0.6;a<=0.61;a+=0.3) at(box(0.18,0.28,0.42,blk),a,0.06,0,L);
+  at(box(0.95,0.6,0.05,rim),0,-0.55,0.21,L);
+  for(const b of [-1.5,-1.3,-1.1]) at(box(1.45,0.09,0.06,rim),0,b,0.21,L);
+  const B=new THREE.Group();B.position.set(0,-0.75,0.27);L.add(B);
+  const b=new THREE.Mesh(bailWire(),steel);b.castShadow=true;B.add(b);return {L,B}}
+// PACKOUT lid, built at the 21.6 x 15.9 in. size of the Tool Box lid and then scaled to fit
+function packLid(LH,under){
+  const lid=new THREE.Group(),PD=0.75,LB=LH-PD;
+  at(block(21.6,15.9,LB,0.5,0.15,blk),0,0,0,lid);
+  at(block(21.6,15.9,0.6,0.5,0,blk,0.45),0,LB-0.3,0,lid);
+  const pk=[];
+  for(const s of [-1,1]){const X=(a,b)=>s>0?[a,b]:[-b,-a];
+    pk.push([...X(1.5,5.6),-7.1,-2.9,1],[...X(6.0,9.9),-7.1,-2.9,1],[...X(1.5,9.9),-2.4,1.7,0],[...X(1.5,5.6),2.2,6.6,1],[...X(6.0,9.9),2.2,6.6,1]);
+    at(box(0.18,0.6,8.5,rim),s*10.88,LB*0.6,0,lid)}
+  pk.push([-0.85,0.85,-7.2,6.6,0]);
+  for(let a=-7.8;a<=7.81;a+=2.6){const r=at(box(0.6,0.4,0.6,blk),a,LH-0.55,-7.75,lid);r.rotation.x=0.45}
+  {const s=cham(21.6,15.9,0.5);
+   for(const [x0,x1,z0,z1] of pk){const h=cham(x1-x0,z1-z0,0.001);s.holes.push(new THREE.Path(h.getPoints().map(p=>new THREE.Vector2(p.x+(x0+x1)/2,p.y-(z0+z1)/2))))}
+   const g=new THREE.ExtrudeGeometry(s,{depth:PD,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);
+   const m=new THREE.Mesh(g,blk);m.castShadow=m.receiveShadow=true;at(m,0,LB,0,lid)}
+  for(const [x0,x1,z0,z1,tab] of pk){const w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
+    at(box(w-0.3,0.02,d-0.3,blkD),cx,LB+0.01,cz,lid);if(tab) at(box(Math.min(1.5,w*0.4),0.3,0.5,blk),cx,LB+0.15,z0+0.4,lid)}
+  at(box(1.4,0.35,13.5,blk),0,LB+0.17,-0.3,lid);
+  const badge=at(box(3.4,0.04,1.5,red),5.8,LB+0.03,-0.35,lid);badge.rotation.y=0.12;
+  const sw=at(box(2.5,0.045,0.12,white),5.8,LB+0.035,-0.45,lid);sw.rotation.y=0.38;
+  {const T=0.2;for(const m of [...lid.children]){if(!m.isMesh)continue;
+    m.updateMatrix();const g=m.geometry.clone();g.applyMatrix4(m.matrix);const P=g.attributes.position;
+    for(let i=0;i<P.count;i++){const x=Math.abs(P.getX(i)),z=Math.abs(P.getZ(i)),y=P.getY(i);
+      const dist=Math.min(10.8-x,7.95-z,(18.25-x-z)/1.414),w=Math.min(1,Math.max(0,1-dist/0.4));
+      const t=w*Math.min(1,Math.max(0,y/LH))+(1-w)*(y>0?1:0);P.setX(i,P.getX(i)*(1-T*t/10.8));P.setZ(i,P.getZ(i)*(1-T*t/7.95))}
+    g.computeVertexNormals();m.geometry=g;m.position.set(0,0,0);m.rotation.set(0,0,0);m.scale.set(1,1,1)}}
+  if(under){at(block(19.9,14.2,0.35,1.6,0.04,lidIn,0.3),0,-0.35,0,lid);at(block(19.9,14.2,0.12,1.6,0.03,lidIn),0,-0.12,0,lid)}
+  return lid}
+// fold-up carry handle: aluminium arms and a rubber grip; dir "w" spans the width, "d" runs front to back
+function packHandle(root,span,armH,y,dir,bl){
+  const g=new THREE.Group();g.position.set(0,y,0);root.add(g);const a=new THREE.Group();g.add(a);if(dir=="d")a.rotation.y=Math.PI/2;
+  for(const s of [-1,1]){
+    at(bl?block(1.25,1.3,armH,0.3,0.06,blk):block(0.6,1.15,armH,0.18,0.05,alu),s*span/2,0,0,a);
+    const p=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,0.5,24),blk);p.rotation.z=Math.PI/2;p.castShadow=true;at(p,s*(span/2+0.18),0,0,a);
+    at(block(1.35,1.35,2.0,0.3,0.06,blk),s*(span/2-0.3),armH-1.6,0,a)}
+  const gg=new THREE.ExtrudeGeometry(RR(1.45,1.15,0.45),{depth:span-1.6,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.06,bevelSegments:2,curveSegments:8});gg.center();gg.rotateY(Math.PI/2);
+  if(bl){const tb=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,span-1.0,28),alu);tb.rotation.z=Math.PI/2;tb.castShadow=true;at(tb,0,armH-0.6,0,a)}
+  else{const grip=new THREE.Mesh(gg,rub);grip.castShadow=true;at(grip,0,armH-0.35,0,a);
+  for(let x=-(span/2-1.6);x<=span/2-1.59;x+=0.3) at(box(0.07,0.06,1.2,blkD),x,armH+0.24,0,a)}
+  return g}
+
+function buildPack(sp){
+  const {W,D,H,kind}=sp,root=new THREE.Group(),FZ=(D-1.0)/2,tw=W-1.2,td=D-1.0;
+  const LH=kind=="org"?(H<3?H*0.48:Math.min(1.1,H*0.4)):kind=="case"?2.5:2.2,HB=H-LH-(kind=="org"?0:0.2);
+  const anim={open:0,goal:0},latches=[],btn=[];let pivot=null,handle=null,door=null;
+  // ---------- body ----------
+  if(kind=="org"){
+    at(block(W-0.3,D-0.3,HB,1.0,0.08,red,0.35,{holeC:0.9}),0,0,0,root);
+    at(block(W-1.0,D-1.0,0.15,0.8,0.02,redD),0,0.05,0,root);
+    at(block(W-0.3,D-0.3,0.2,1.0,0.03,red,0.3,{holeC:0.9}),0,HB-0.2,0,root);              // seal rim
+    for(const sz of [-1,1]) at(box(W-3.2,0.18,0.14,red),0,HB*0.5,sz*((D-0.3)/2+0.05),root); // wall rib
+    // removable bins, black
+    const nx=Math.max(2,Math.round((W-1)/4.6)),nz=D>14?3:2,bw=(W-1.2)/nx,bd=(D-1.2)/nz,bh=Math.max(0.5,HB-0.55);
+    for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const wide=j==1&&nz==3&&i%2==0&&i<nx-1;if(j==1&&nz==3&&i%2==1)continue;
+      at(block((wide?2*bw:bw)-0.18,bd-0.18,bh,0.25,0.03,blk,0.12,{holeC:0.2}),-(W-1.2)/2+(i+(wide?1:0.5))*bw,0.3,-(D-1.2)/2+(j+0.5)*bd,root)}
+    // front handle under the lid seam
+    const hw=Math.min(5.2,W*0.32);at(box(hw+1.2,Math.min(1.3,HB-0.5),0.05,M(0x6e0b14,0.8)),0,HB*0.48,(D-0.3)/2+0.01,root);
+    const gg=new THREE.ExtrudeGeometry(RR(0.5,0.6,0.2),{depth:hw,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.04,bevelSegments:2,curveSegments:6});gg.center();gg.rotateY(Math.PI/2);
+    const g=new THREE.Mesh(gg,rub);g.castShadow=true;at(g,0,Math.max(0.5,HB*0.45),(D-0.3)/2+0.35,root);
+    for(const s of [-1,1]) at(block(0.7,0.6,Math.min(1.2,HB-0.3),0.2,0.05,red),s*(hw/2+0.45),0.15,(D-0.3)/2+0.2,root);
+  } else {
+    const hollow=kind!="cab";
+    at(block(tw,td,HB,1.7,0.12,red,hollow?0.42:0,{concave:true,holeC:2.1}),0,0,0,root);
+    if(hollow){at(block(tw-0.84,td-0.84,0.22,2.1,0.02,red,0.45),0,HB-0.58,0,root);at(block(tw-0.7,td-0.7,0.35,0.3,0.04,redD),0,0.05,0,root)}
+    for(const sx of [-1,1])for(const sz of [-1,1]){const cx=sx*(W/2-0.85),cz=sz*(D/2-0.85);
+      if(sp.posts){at(block(1.7,1.7,1.0,0.45,0.1,red),cx,0,cz,root);at(block(1.7,1.7,2.1,0.45,0.1,red),cx,HB-0.8,cz,root);
+        const PH=HB-1.8,pg=new THREE.ExtrudeGeometry(RR(1.25,0.62,0.2),{depth:PH,bevelEnabled:false,curveSegments:8});pg.rotateX(-Math.PI/2);
+        const p=new THREE.Group();p.rotation.y=Math.atan2(sz,sx);const pm=new THREE.Mesh(pg,alu);pm.castShadow=true;p.add(pm);
+        for(const f of [-1,1])for(const gx of [-0.2,0.2]) at(box(0.05,PH,0.03,aluRib),gx,PH/2,f*0.315,p);
+        at(p,sx*(W/2-0.62),1.0,sz*(D/2-0.62),root);
+        const sc=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.06,16),steel);sc.rotation.x=Math.PI/2;at(sc,cx-sx*0.1,0.5,sz*(D/2+0.02),root)}
+      else at(block(1.5,1.5,HB+0.3,0.45,0.1,red),sx*(tw/2-0.55),0,sz*(td/2-0.55),root)}
+    for(const sx of [-1,1]){                                          // ends: seams and cleat teeth
+      for(const z of [-td*0.17,td*0.17]) at(box(0.03,HB-0.8,0.08,redD),sx*(tw/2+0.01),HB/2,z,root);
+      for(let z=-(td/2-1.9);z<=td/2-1.89;z+=0.32) at(box(0.06,0.22,0.1,redD),sx*(tw/2+0.01),HB-0.25,z,root)}
+    for(const sz of [-1,1]){at(box(tw-3.7,0.38,0.18,red),0,HB-0.45,sz*(td/2+0.07),root);at(box(tw-3.7,0.3,0.18,red),0,0.3,sz*(td/2+0.07),root);
+      if(tw>14&&kind!="cab")for(const x of [-tw*0.225,tw*0.225]) at(box(0.32,HB-0.8,0.16,red),x,HB/2-0.1,sz*(td/2+0.06),root)}
+    if(kind!="cab"){                                                   // front grab handle low in the middle
+      const gl=Math.min(4.6,tw*0.42);
+      at(box(gl+1,1.5,0.03,M(0x6e0b14,0.8)),0,1.35,FZ+0.02,root);at(box(gl+1.8,0.22,0.5,red),0,2.18,FZ+0.23,root);
+      const gg=new THREE.ExtrudeGeometry(RR(0.62,0.82,0.28),{depth:gl,bevelEnabled:true,bevelThickness:0.12,bevelSize:0.06,bevelSegments:3,curveSegments:8});gg.center();gg.rotateY(Math.PI/2);
+      const g=new THREE.Mesh(gg,rub);g.castShadow=true;at(g,0,1.35,FZ+0.52,root);
+      for(let x=-(gl/2-0.3);x<=gl/2-0.29;x+=0.25) at(box(0.06,0.6,0.04,blkD),x,1.35,FZ+0.9,root);
+      for(const s of [-1,1]) at(block(0.85,0.95,1.5,0.3,0.08,red),s*(gl/2+0.65),0.6,FZ+0.35,root)}
+    if(HB>7){const y=kind=="cab"?HB*0.62:HB*0.55;                       // Milwaukee PACKOUT logo
+      const l=at(box(Math.min(5,tw*0.4),0.75,0.03,white),0,y,FZ+0.04,root);l.rotation.z=0.06;
+      at(box(Math.min(3.6,tw*0.3),0.4,0.03,white),Math.min(0.8,tw*0.05),y-0.85,FZ+0.04,root)}
+  }
+  // ---------- lid ----------
+  const lw=kind=="org"?W-0.3:W-0.5,ld=kind=="org"?D-0.3:D-0.3;
+  const hinged=kind!="cab";
+  const PY=HB+0.25,PZ=-(ld/2-0.05);
+  pivot=new THREE.Group();pivot.position.set(0,hinged?PY:HB,hinged?PZ:0);root.add(pivot);
+  const holder=new THREE.Group();holder.position.set(0,hinged?-0.25:0,hinged?-PZ:0);pivot.add(holder);
+  if(kind=="org"){
+    at(block(lw,ld,LH,1.0,0.06,clr),0,0,0,holder);
+    at(block(lw,ld,0.12,1.0,0.02,clrEdge,0.35,{holeC:0.9}),0,0,0,holder);                 // lid frame
+    at(box(1.2,0.08,ld-1.2,clrEdge),0,LH-0.04,0,holder);                                   // centre rib
+    for(const s of [-1,1]) at(box(lw-2.4,0.08,0.5,clrEdge),0,LH-0.04,s*(ld/2-0.6),holder);
+  } else {
+    const L=packLid(LH,hinged);L.scale.set(lw/21.6,1,ld/15.9);holder.add(L);
+  }
+  // latches
+  const lx=sp.lx?[-W*sp.lx,W*sp.lx]:kind=="org"&&W<15?[-(W/2-1.3),W/2-1.3]:W>=15?[-W/3,W/3]:[0];
+  if(kind=="org"){const s=Math.min(0.62,(HB+LH)/4.4);for(const x of lx){latches.push(packLatch(root,x,HB-0.05,(D-0.3)/2+0.12,s));
+      at(box(1.9*s,0.3*s,0.6*s,clrEdge),x,LH-0.25*s,ld/2+0.05,holder)}}
+  else if(kind!="cab")for(const x of lx){latches.push(packLatch(root,x,HB-0.2,FZ+0.25,1));at(box(1.9,0.34,0.85,blk),x,1.95,ld/2-0.2,holder)}
+  if(hinged){const kx=lw>15?[-7.5,-2.5,2.5,7.5]:[-lw/4,lw/4];
+    for(const x of kx){const k=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,1.6,20),kind=="org"?clrEdge:blk);k.rotation.z=Math.PI/2;at(k,x,0.25,PZ,holder)}}
+  // ---------- top carry handle ----------
+  if(sp.handle){const dir=sp.handle,span=(dir=="w"?W:D)+0.35;handle=sp.blackArms?packHandle(root,W*0.84,LH+6.2,HB-0.6,"w",1):dir=="w"?packHandle(root,span,LH+6.6,HB-0.6,dir):packHandle(root,span,4.6,HB+1.2,dir)}
+  // ---------- cabinet door ----------
+  if(kind=="cab"){
+    at(box(tw-1.6,HB-1.4,0.03,M(0x160709,0.95)),0,HB/2+0.1,FZ+0.01,root);                       // dark cavity
+    for(const s of [-1,1]) at(box(0.4,HB-0.8,0.45,red),s*(tw/2-0.6),HB/2+0.1,FZ+0.22,root);
+    at(box(tw-1.2,0.4,0.45,red),0,0.55,FZ+0.22,root);
+    door=new THREE.Group();door.position.set(0,HB-0.35,FZ+0.45);root.add(door);
+    const dh=HB-1.15;
+    at(block(tw-1.5,0.4,dh,0.15,0.05,red),0,-dh,0,door).rotation.x=0;
+    const pnl=new THREE.Mesh(new THREE.BoxGeometry(tw-3,dh-1.6,0.03),redD);at(pnl,0,-dh/2-0.2,0.22,door);
+    at(box(3.6,1.4,0.35,blk),0,-dh+0.8,0.3,door);at(box(2.6,0.35,0.1,blkD),0,-dh+0.75,0.5,door);
+    const l=at(box(Math.min(5,tw*0.4),0.75,0.03,white),0,-dh*0.42,0.22,door);l.rotation.z=0.06;
+    at(box(Math.min(3.6,tw*0.3),0.4,0.03,white),0.8,-dh*0.42-0.85,0.22,door);
+    btn.push({label:()=>anim.goal?'Close door':'Open door',pressed:()=>!!anim.goal,click:()=>{anim.goal=anim.goal?0:1}});
+  } else btn.push({label:()=>anim.goal?'Close lid':'Open lid',pressed:()=>!!anim.goal,click:()=>{anim.goal=anim.goal?0:1}});
+  const hs={up:0,goal:0};if(handle)btn.push({label:()=>hs.goal?'Fold handle down':'Raise handle',pressed:()=>!!hs.goal,click:()=>{hs.goal=hs.goal?0:1}});
+  const top=H+(sp.handle?(sp.handle=="w"?6.6:5.2):0),R=Math.hypot(W,D,top)*1.65,u=[27,19,33].map(v=>v/46.7);
+  return {root,target:top*0.42,dist:[R*0.35,R*2.4],
+   views:{iso:u.map((v,i)=>v*R+(i==1?top*0.2:0)),front:[0,top*0.45,R],side:[R,top*0.45,0],top:[0,R*1.05,0.01],back:[-R*0.2,top*0.6,-R*0.9]},
+   buttons:btn,
+   tick(step){anim.open=mv(anim.open,anim.goal,step*1.4);const o=anim.open;
+     if(door){door.rotation.x=-sm(o)*1.62;return}
+     const k=sm(o/0.4);for(const {L,B} of latches){L.rotation.x=-1.35*k;B.rotation.x=(Math.PI*0.97+1.35)*k}
+     if(handle){hs.up=mv(hs.up,hs.goal,step*1.6);const f=sm(o/0.3),d=1-sm(hs.up);   // down: folded flat toward the back (sideways on the compact box)
+       if(sp.handle=="w")handle.rotation.x=f*1.7+(1-f)*d*-1.52;else handle.rotation.z=f*1.62+(1-f)*d*-1.5}
+     pivot.rotation.x=-sm((o-0.25)/0.75)*1.92}}
+}
+const PACK={"48-22-8422":{W:9.8,D:16.2,H:13.0,kind:"box",handle:"d"},"48-22-8450":{W:20.7,D:15.2,H:6.2,kind:"case",lx:0.25},
+ "48-22-8425":{W:22.1,D:16.2,H:11.1,kind:"box",posts:1,handle:"w",lx:0.25},"48-22-8429":{W:22.05,D:16.14,H:16.93,kind:"box",posts:1,lx:0.23},
+ "48-22-8423":{W:22.0,D:16.25,H:17.0,kind:"box",posts:1,handle:"w",blackArms:1,lx:0.23},"48-22-8445":{W:19.5,D:14.5,H:14.7,kind:"cab"},
+ "48-22-8436":{W:9.8,D:16.2,H:2.5,kind:"org"},"48-22-8435":{W:9.8,D:15.2,H:4.6,kind:"org"},"48-22-8431":{W:19.7,D:16.3,H:2.5,kind:"org"},
+ "48-22-8430":{W:19.7,D:15.2,H:4.6,kind:"org"},"48-22-8432":{W:19.7,D:15.2,H:7.0,kind:"org"}};
+
+/* ===== DeWalt ToughSystem 2.0, DeWalt TSTAK, Klein MODbox, FLEX Stack Pack and ToughBuilt StackTech =====
+   one parametric builder; each brand's colours, latches, corners, drawer fronts and logo come from the product photos */
+const BRAND={
+ tsys:{body:0x232427,lid:0x2b2d30,acc:0xfdbb13,LH:2.4,drawerLH:1.4,latchX:0.21,pullMid:1,label:1,latch:{w:2.0,h:3.0,a:0x18191a,b:0x3a3c40,bail:1},trim:1,cornerAcc:1,panel:1,logo:"dewalt",bin:0xfdbb13,face:0x232427,faceLine:0xfdbb13,pull:{w:3.4,h:0.95,c:0xfdbb13}},
+ tstak:{body:0x1e1f21,lid:0x26282b,acc:0xfdbb13,LH:1.9,latch:{w:2.1,h:1.4,a:0xc9ccce,b:0xa9adb1,metal:1},sideAcc:1,logo:"tstak",bin:0xfdbb13,face:0x1e1f21,pull:{w:"full",h:1.05,c:0xfdbb13}},
+ klein:{body:0xe8640f,lid:0x3a3d40,LH:2.2,latch:null,orgLatch:{w:1.5,h:1.7,a:0x141516,b:0x2a2c2f},orgLH:0.5,orgBumpers:1,lidOver:0.5,frame:1.3,pullTop:1,drawerLogo:1,bottomLock:1,logo:"klein",bin:0xe8640f,face:0x3a3d40,pull:{w:4.6,h:0.8,c:0x0e0e0f,recess:1}},
+ flex:{body:0x878c91,lid:0x1c1d1f,LH:2.6,latch:{w:1.7,h:3.0,a:0x141517,b:0xb9bec2},corners:"flex",logo:"flex",bin:0xc9cdd0,face:0x878c91,pull:{w:3.8,h:0.95,c:0x141517,recess:1},smoke:1,doorSide:1,barRight:1},
+ ridgid:{body:0x2b2d30,lid:0x1d1f21,LH:2.4,round:1,latchX:0.38,latch:{w:1.8,h:2.7,a:0x151617,b:0xc9ccce,bail:1,stripe:0xf36a21},sideWires:1,drawerLogoCenter:1,orgHandleC:0xf36a21,bigLogo:1,logo:"ridgid",bin:0xf36a21,face:0x232527,pull:{w:4.6,h:0.95,c:0xf36a21}},
+ kobalt:{body:0x1c1c1c,lid:0x262626,acc:0x1f5fd1,sideAcc:1,LH:2.4,latch:{w:1.7,h:2.6,a:0x1f5fd1,b:0xc9ccce,bail:1},logo:"kobalt",bin:0x3d4145,face:0x232323,pull:{w:1.6,h:0.7,c:0x5b6066},pullSide:1,logoBottomDrawer:1,orgHandleC:0x1f5fd1,orgEdge:0x1f5fd1,handleC:0x1f5fd1},
+ ryobi:{body:0x34383b,lid:0xc5e21b,LH:2.6,latchX:0.24,frontHandleC:0xc5e21b,latch:{w:1.8,h:2.6,a:0x1b1d1f,b:0xc9ccce,bail:1},studs:1,logo:"ryobi",bin:0xc5e21b,face:0x34383b,pull:{w:4.0,h:0.9,c:0x1b1d1f,recess:1},lockBar:1},
+ craftsman:{body:0x1e1f21,lid:0xc8102e,boxLidOnly:1,acc:0xc8102e,LH:1.9,latch:{w:1.6,h:1.7,a:0xc9ccce,b:0xa9adb1,metal:1},sideAcc:1,logo:"craftsman",bin:0xc8102e,face:0x1e1f21,pull:{w:"full",h:1.05,c:0xc8102e}},
+ tb:{body:0x1f2022,lid:0x28292c,LH:1.6,drawerLH:1.1,orgLH:0.42,smoke:1,trayLid:1,latchCenter:1,latch:{w:3.4,h:2.4,a:0x151617,b:0x2a2c2f,stripe:0xf7941d},lockTab:0xf7941d,sideLatch:1,pullTop:1,drawerLogo:1,drawerLogoLeft:1,vents:1,logo:"tb",bin:0xf7941d,face:0x1f2022,pull:{w:5.0,h:1.0,c:0x0d0d0e,recess:1,stripe:0xf7941d}}};
+const smoke=new THREE.MeshPhysicalMaterial({color:0xaab4ba,roughness:0.08,transparent:true,opacity:0.38,side:THREE.DoubleSide,envMapIntensity:1.2,depthWrite:false});
+const dark=M(0x0c0c0d,0.95);
+// lever latch hinged at its foot on the body; it tips forward to release the lid
+function genLatch(root,x,y,z,L,s){
+  const g=new THREE.Group();g.position.set(x,y,z);root.add(g);const A=M(L.a,L.metal?0.25:0.5,L.metal?1:0),B=M(L.b,0.3,0.9);
+  const w=L.w*s,h=L.h*s;
+  at(block(w,0.32,h,0.12,0.04,A),0,0,0,g);
+  if(!L.metal){at(box(w*0.72,h*0.42,0.06,B),0,h*0.66,0.2,g);for(let i=0;i<4;i++) at(box(w*0.7,0.07,0.06,M(0x0a0a0a,0.8)),0,h*0.14+i*0.16*s,0.19,g)}
+  else {at(box(w*0.8,0.08,0.06,M(0x8e9296,0.4,1)),0,h*0.35,0.19,g);at(box(w*0.8,0.08,0.06,M(0x8e9296,0.4,1)),0,h*0.6,0.19,g)}
+  const k=new THREE.Mesh(new THREE.CylinderGeometry(0.16*s,0.16*s,w*0.9,12),A);k.rotation.z=Math.PI/2;at(k,0,0.05,0,g);
+  if(L.stripe) at(box(w*0.55,0.14,0.05,M(L.stripe,0.45)),0,h*0.3,0.22,g);
+  if(L.bail){const b=new THREE.Mesh(bailWire(),steel);b.castShadow=true;b.scale.set(w/1.9,h/2.9,s);b.position.set(0,h*0.12,0.25);g.add(b)}
+  return g}
+// molded top handle; sits on the lid so it lifts with it
+function genHandle(par,span,hgt,armM,gripM,y,dir,heavy){
+  const g=new THREE.Group();g.position.y=y;par.add(g);if(dir=="d")g.rotation.y=Math.PI/2;const k=heavy?1.4:1;
+  for(const s of [-1,1]) at(block(0.9*k,1.1*k,hgt,0.2,0.06,armM),s*(span/2-0.45*k),0,0,g);
+  const gg=new THREE.ExtrudeGeometry(RR(1.0*k,0.8*k,0.32*k),{depth:span-0.2,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.05,bevelSegments:2,curveSegments:8});gg.center();gg.rotateY(Math.PI/2);
+  const m=new THREE.Mesh(gg,gripM);m.castShadow=true;at(m,0,hgt+0.25*k,0,g);
+  for(let x=-(span/2-1.4*k);x<=span/2-1.4*k+0.01;x+=0.3) at(box(0.07,0.06,0.85*k,M(0x0a0a0a,0.9)),x,hgt+0.66*k,0,g);
+  return g}
+function genLogo(root,S,cx,y,z,w){                       // brand mark on a front face, kept to simple shapes
+  const W=M(0xf4f4f4,0.5),Y=M(0xfdbb13,0.45),K=M(0x111111,0.7),O=M(0xe8640f,0.5);
+  if(S.logo=="dewalt"){at(box(Math.min(3.8,w*0.5),0.75,0.04,Y),cx,y+0.3,z,root);at(box(Math.min(3.8,w*0.5),0.08,0.04,Y),cx,y-0.18,z,root);at(box(Math.min(3.4,w*0.45),0.34,0.04,Y),cx,y-0.45,z,root)}
+  else if(S.logo=="klein"){const onBody=root.userData.body,bw2=Math.min(3.4,w*0.45),pl=new THREE.Mesh(new THREE.ExtrudeGeometry(RR(bw2,1.2,0.55),{depth:0.06,bevelEnabled:false,curveSegments:8}),onBody?K:O);at(pl,cx,y,z,root);at(box(bw2*0.75,0.32,0.03,onBody?O:K),cx,y+0.2,z+0.08,root);at(box(bw2*0.6,0.26,0.03,onBody?W:K),cx,y-0.22,z+0.08,root)}
+  else if(S.logo=="flex"){const l=at(box(Math.min(3.6,w*0.45),1.0,0.04,W),cx,y,z,root);l.rotation.z=-0.1;const t=at(box(Math.min(3.2,w*0.4),0.35,0.04,W),cx+0.2,y-0.85,z,root);t.rotation.z=-0.1}
+  else if(S.logo=="tb"){at(box(Math.min(3.4,w*0.4),0.7,0.04,W),cx,y,z,root);at(box(Math.min(2.2,w*0.28),0.3,0.04,M(0xbfc3c6,0.5)),cx-0.5,y-0.6,z,root)}
+  else if(S.logo=="ridgid"){const big=S.bigLogo&&root.userData.body&&w>15;const pw=big?w*0.38:Math.min(3.4,w*0.4),ph=big?2.6:0.9;at(box(pw,ph,0.05,M(0x111214,0.6)),cx,y,z,root);at(box(pw*0.8,ph*0.4,0.03,W),cx,y+ph*0.12,z+0.04,root);at(box(pw*0.8,ph*0.08,0.03,O),cx,y-ph*0.22,z+0.04,root)}
+  else if(S.logo=="kobalt"){at(box(Math.min(4.2,w*0.45),1.1,0.05,K),cx,y,z,root);at(box(Math.min(3.4,w*0.38),0.5,0.03,W),cx,y,z+0.04,root)}
+  else if(S.logo=="ryobi"){at(box(Math.min(2.6,w*0.3),1.0,0.05,M(0x1b1d1f,0.6)),cx,y,z,root);at(box(Math.min(2.0,w*0.24),0.4,0.03,W),cx,y+0.12,z+0.04,root);at(box(Math.min(1.2,w*0.14),0.2,0.03,M(0xc5e21b,0.5)),cx,y-0.28,z+0.04,root)}
+  else if(S.logo=="craftsman"){at(box(Math.min(3.4,w*0.34),0.6,0.05,K),cx,y,z,root);at(box(Math.min(2.8,w*0.3),0.22,0.03,W),cx,y,z+0.04,root)}
+  else if(S.logo=="tstak"){at(box(Math.min(3.0,w*0.3),0.55,0.06,M(0x9ea3a7,0.35,0.8)),cx,y,z,root)}}
+
+function rblock(w,d,h,r,mat,inset=0){const s=RR(w,d,Math.min(r,w*0.45,d*0.45));
+  if(inset)s.holes.push(new THREE.Path(RR(w-2*inset,d-2*inset,Math.max(0.2,r-inset)).getPoints(8)));
+  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:8});g.rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m}
+function buildGen(sp){
+  const S0=BRAND[sp.b],S=S0.boxLidOnly&&sp.kind!="box"?{...S0,lid:0x26282b}:S0,{W,D,H,kind}=sp,root=new THREE.Group({}),_u=(root.userData.body=1),BL=(w,d,h,c,e,m,ins=0,o={})=>S.round?rblock(w,d,h,c*1.8,m,ins):block(w,d,h,c,e,m,ins,o);
+  const bodyM=M(S.body,0.55),lidM=M(S.lid,0.55),accM=S.acc?M(S.acc,0.45):null,faceM=M(S.face,0.55);
+  const isOrg=kind=="org",LH=sp.LH??(isOrg?(S.orgLH?H*S.orgLH:Math.min(1.1,H*0.36)):kind=="drawer"&&S.drawerLH?S.drawerLH:Math.min(S.LH,H*0.34)),HB=H-LH;
+  const ov=S.lidOver&&!isOrg?S.lidOver:0,bw=W-0.4-2*ov,bd=D-0.4-2*ov,FZ=bd/2,anim={open:0,goal:0},latches=[],btn=[],drawers=[],hs2={up:0,goal:0};let pivot=null,door=null,foldH=null;
+  // ---------- body ----------
+  const solid=kind=="drawer"||kind=="cab";
+  at(BL(bw,bd,HB,0.9,0.08,sp.clearBase?clr:bodyM,solid?0:0.3,{holeC:0.8}),0,0,0,root);
+  if(!solid) at(block(bw-0.5,bd-0.5,0.15,0.7,0.02,M(S.body,0.75)),0,0.05,0,root);
+  for(const sx of [-1,1]){                                          // end grips
+    at(box(0.06,Math.min(1.3,HB*0.3),Math.min(6.5,bd*0.45),dark),sx*(bw/2+0.01),HB*0.66,0,root);
+    at(box(0.3,0.25,Math.min(6.5,bd*0.45),bodyM),sx*(bw/2+0.13),HB*0.66+Math.min(0.65,HB*0.15)+0.1,0,root)}
+  for(const sz of [-1,1]) at(box(bw-2.4,0.25,0.12,bodyM),0,0.35,sz*(bd/2+0.04),root);         // foot rail
+  if(S.corners=="flex"){const bk=M(0x111214,0.6);
+    for(const sx of [-1,1])for(const sz of [-1,1]){const cx=sx*(bw/2-0.55),cz=sz*(bd/2-0.55);
+      at(block(1.6,1.6,1.3,0.4,0.08,bk),cx,0,cz,root);at(block(1.6,1.6,1.1,0.4,0.08,bk),cx,HB-1.1,cz,root);
+      at(box(0.06,Math.max(0.5,HB-2.8),1.0,alu),sx*(bw/2+0.04),HB/2,sz*(bd/2-1.2),root);
+      for(const yy of [1.8,HB-1.8]){const r=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.05,12),steel);r.rotation.z=Math.PI/2;at(r,sx*(bw/2+0.08),yy,sz*(bd/2-1.2),root)}}}
+  if(S.vents)for(const sx of [-1,1])for(const sz of [-1,1])for(let y=1.0;y<HB-0.8;y+=1.15)for(const zz of [0.55,1.0]) at(box(0.05,0.75,0.24,dark),sx*(bw/2+0.01),y,sz*(bd/2-zz),root);
+  if(S.lockTab&&!isOrg||S.lockTab&&isOrg){at(box(0.9,1.3,0.12,M(S.lockTab,0.45)),bw/2-1.7,0.95,FZ+0.07,root);at(box(0.3,1.5,0.18,steel),bw/2-1.55,0.95,FZ+0.13,root)}
+  if(S.trim&&kind!="drawer")for(const sz of [-1,1]){at(box(bw-1.4,0.22,0.06,accM),0,HB-0.18,sz*(bd/2+0.02),root);at(box(0.06,0.22,bd-1.4,accM),sz*(bw/2+0.02),HB-0.18,0,root)}
+  // ---------- drawers ----------
+  if(kind=="drawer"){
+    const fr=sp.fr,n=fr.length,top=HB-0.55,bot=0.75,gap=0.22,av=top-bot-gap*(n-1),tot=fr.reduce((a,b)=>a+b,0);
+    let y=bot;const pull=S.pull,pm=M(pull.c,0.45),fwAll=bw-2*(S.frame||0.8);
+    fr.forEach((f,i)=>{const fh=av*f/tot;
+      at(box(bw-1.5,fh,0.02,dark),0,y+fh/2,FZ+0.01,root);
+      const dr=new THREE.Group();dr.position.y=y;root.add(dr);
+      const fw=bw-2*(S.frame||0.8);at(block(fw,0.4,fh-0.04,0.12,0.04,faceM),0,0.02,FZ+0.18,dr);
+      if(S.faceLine){const fl=M(S.faceLine,0.45);for(const s of [-1,1]){at(box(bw-2.0,0.14,0.05,fl),0,0.2+(s>0?fh-0.44:0),FZ+0.4,dr);at(box(0.14,fh-0.4,0.05,fl),s*(bw/2-1.0),fh/2,FZ+0.4,dr)}}
+      const pw=pull.w=="full"?bw-2.6:Math.min(pull.w,bw*0.4),ph=Math.min(pull.h,fh*0.3),py=pull.w=="full"||S.pullTop?fh-ph/2-0.35:S.pullMid?fh/2:(fh>4?fh-1.3:fh*0.6);
+      const px=S.pullSide?fw/2-pw/2-0.9:0;
+      if(pull.recess){at(box(pw+0.5,ph+0.5,0.04,dark),px,py,FZ+0.39,dr);at(box(pw,0.22,0.4,faceM),px,py+ph/2+0.12,FZ+0.58,dr);at(box(pw,ph*0.5,0.12,pm),px,py-0.05,FZ+0.43,dr)}
+      else at(block(pw,0.4,ph,0.12,0.05,pm),px,py-ph/2,FZ+0.55,dr);
+      if(pull.stripe) at(box(pw*0.7,0.12,0.05,M(pull.stripe,0.45)),0,py-ph/2-0.3,FZ+0.4,dr);
+      const th=Math.max(0.6,Math.min(fh-0.4,4.5)),tray=block(bw-2.2,bd-2.6,th,0.15,0.03,faceM,0.22);at(tray,0,0.15,FZ-(bd-2.6)/2,dr);
+      at(box(bw-2.6,0.08,bd-3.0,M(S.face,0.8)),0,0.2,FZ-(bd-2.6)/2,dr);
+      if(S.logoBottomDrawer&&i==0) genLogo(dr,S,-fw/2+2.6,fh*0.5,FZ+0.4,8);
+      if(S.drawerLogo&&i==(sp.logoDrawer??n-1)) genLogo(dr,S,S.drawerLogoLeft?-fw/2+2.2:0,S.drawerLogoLeft?fh-0.8:Math.max(0.9,Math.min(fh-1.9,fh*0.55)),FZ+0.4,S.drawerLogoLeft?9:fw);
+      drawers.push({dr,t:0,goal:0});y+=fh+gap});
+    if(S.sideWires)for(const s of [-1,1]){const x=s*(bw/2-0.35);at(box(0.13,HB-2.2,0.13,steel),x,HB/2,FZ+0.55,root);for(const yy of [1.1,HB-1.1]) at(box(0.13,0.13,0.6,steel),x,yy,FZ+0.3,root);at(box(0.5,2.2,0.45,M(0x151617,0.6)),x,HB/2,FZ+0.3,root)}
+    if(S.barRight){at(box(0.5,HB-0.7,0.35,M(0x111214,0.6)),bw/2-0.75,HB/2,FZ+0.42,root)}
+    if(S.sideLatch){at(box(0.75,1.1,0.25,steel),bw/2-0.55,HB*0.42,FZ+0.13,root);at(box(0.3,0.5,0.1,dark),bw/2-0.55,HB*0.42,FZ+0.27,root)}
+    if(S.bottomLock){at(box(2.6,0.95,0.55,M(0x141516,0.6)),0,0.45,FZ+0.35,root);at(box(1.1,0.45,0.1,M(S.body,0.5)),0,0.45,FZ+0.66,root)}
+    if(sp.bar){at(box(0.45,HB-0.9,0.3,M(0x3a3d40,0.5)),-fwAll/2+0.9,HB/2,FZ+0.75,root);for(const yy of [0.6,HB-0.5]) at(box(1.0,0.5,0.6,M(0x141516,0.6)),-fwAll/2+0.9,yy,FZ+0.5,root)}
+    if(S.lockBar){at(box(0.35,HB-0.6,0.3,steel),-bw/2+1.3,HB/2,FZ+0.75,root);for(const yy of [0.5,HB-0.4]) at(box(0.9,0.5,0.6,M(0x1b1d1f,0.6)),-bw/2+1.3,yy,FZ+0.5,root)}
+    const nm={1:['Drawer'],2:['Bottom drawer','Top drawer'],3:['Bottom drawer','Middle drawer','Top drawer'],4:['Drawer 4','Drawer 3','Drawer 2','Drawer 1']}[n];
+    drawers.forEach((d,i)=>btn.push({label:()=>nm[i],pressed:()=>!!d.goal,click:()=>{d.goal=d.goal?0:1}}));btn.reverse();
+  }
+  // ---------- organizer insides ----------
+  if(isOrg){const nx=Math.max(2,Math.round((W-1)/4.6)),nz=D>14?3:2,cw=(bw-0.9)/nx,cd=(bd-0.9)/nz,bh=Math.max(0.5,HB-0.5),binM=M(S.bin,0.55);
+    for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const wide=j==1&&nz==3&&i%2==0&&i<nx-1;if(j==1&&nz==3&&i%2==1&&i>0)continue;
+      at(block((wide?2*cw:cw)-0.16,cd-0.16,bh,0.22,0.03,binM,0.1,{holeC:0.2}),-(bw-0.9)/2+(i+(wide?1:0.5))*cw,0.25,-(bd-0.9)/2+(j+0.5)*cd,root)}
+    const hw=Math.min(5,W*0.3),gg=new THREE.ExtrudeGeometry(RR(0.5,0.55,0.2),{depth:hw,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.04,bevelSegments:2,curveSegments:6});gg.center();gg.rotateY(Math.PI/2);
+    const g=new THREE.Mesh(gg,M(S.orgHandleC??0x111214,0.6));g.castShadow=true;at(g,0,Math.max(0.45,HB*0.45),FZ+0.35,root);
+    for(const s of [-1,1]) at(block(0.6,0.55,Math.min(1.1,HB-0.3),0.18,0.05,bodyM),s*(hw/2+0.4),0.12,FZ+0.2,root)}
+  // ---------- boxes: front details ----------
+  if(kind=="box"){
+    if(S.panel) at(box(bw*0.4,HB-1.2,0.2,bodyM),0,HB/2,FZ+0.1,root);                 // raised centre panel (ToughSystem)
+    const gl=Math.min(4.4,bw*0.4),gg=new THREE.ExtrudeGeometry(RR(0.6,0.75,0.26),{depth:gl,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.05,bevelSegments:2,curveSegments:8});gg.center();gg.rotateY(Math.PI/2);
+    if(sp.bigFront){const fw=bw*0.3,fh2=HB*0.7;at(box(fw+0.6,fh2+0.4,0.05,dark),0,HB*0.45,FZ+0.24,root);
+      for(const s of [-1,1]) at(block(1.0,0.8,fh2,0.2,0.05,bodyM),s*(fw/2+0.2),HB*0.45-fh2/2,FZ+0.5,root);
+      at(block(fw,0.9,0.9,0.25,0.06,bodyM),0,HB*0.45-fh2/2,FZ+0.6,root);at(box(fw-0.6,0.25,0.06,dark),0,HB*0.45-fh2/2+0.55,FZ+1.06,root)}
+    else if(HB<9||sp.frontH){at(box(gl+1,1.3,0.03,dark),0,HB*0.42,FZ+(S.panel?0.22:0.02),root);const g=new THREE.Mesh(gg,M(S.frontHandleC??0x111214,0.6));g.castShadow=true;at(g,0,HB*0.42,FZ+(S.panel?0.6:0.42),root);
+      for(const s of [-1,1]) at(block(0.7,0.7,1.3,0.2,0.05,bodyM),s*(gl/2+0.45),HB*0.42-0.65,FZ+(S.panel?0.45:0.3),root)}
+  }
+  if(kind=="cab"){
+    at(box(bw-1.4,HB-1.3,0.02,dark),0,HB/2+0.05,FZ+0.01,root);
+    const dh=HB-1.15;if(S.doorSide){door=new THREE.Group();door.position.set(bw/2-0.75,HB-0.45,FZ+0.25);door.userData.side=1;root.add(door);
+      const dw=bw-1.5;at(block(dw,0.36,dh,0.12,0.04,faceM),-dw/2,-dh,0,door);at(box(0.35,dh,0.45,M(0x111214,0.6)),-0.1,-dh/2,0.1,door);
+      at(box(3.8,0.9,0.04,dark),-dw/2,-dh+1.0,0.38,door);at(box(3.6,0.4,0.2,M(0x141517,0.6)),-dw/2,-dh+0.9,0.42,door)}
+    else{door=new THREE.Group();door.position.set(0,HB-0.45,FZ+0.25);root.add(door);
+    at(block(bw-1.5,0.36,dh,0.12,0.04,faceM),0,-dh,0,door);
+    at(box(3.8,0.9,0.04,dark),0,-dh+1.0,0.38,door);at(box(3.6,0.4,0.2,M(0x141517,0.6)),0,-dh+0.9,0.42,door)}
+    btn.push({label:()=>anim.goal?'Close door':'Open door',pressed:()=>!!anim.goal,click:()=>{anim.goal=anim.goal?0:1}})}
+  // logo
+  if(!isOrg){const ly=kind=="box"?(HB>9?HB*0.62:HB*0.78):kind=="cab"?HB*0.6:null;
+    if(ly!=null&&!(S.latchCenter&&kind=="box"&&HB<9)) genLogo(kind=="cab"?door:root,S,kind=="cab"&&S.doorSide?-(bw-1.5)/2:S.latchCenter?-bw*0.12:0,kind=="cab"?-(HB-0.45)+ly:ly,kind=="cab"?0.4:FZ+(S.panel?0.24:0.04),bw);
+    else if(S.logo!="tstak"&&S.logo!="craftsman"&&!S.drawerLogo&&!S.logoBottomDrawer) genLogo(root,S,S.drawerLogoCenter?0:bw*0.28,HB+Math.min(S.LH,H*0.34)*0.45,D/2+0.03,bw*0.5)}             // drawer units: logo on the lid front
+  // ---------- lid ----------
+  const hinged=kind=="box"||isOrg,lw=W,ld=D,PZ=-(ld/2-0.1);
+  pivot=new THREE.Group();pivot.position.set(0,HB+(hinged?0.2:0),hinged?PZ:0);root.add(pivot);
+  const lid=new THREE.Group();lid.position.set(0,hinged?-0.2:0,hinged?-PZ:0);pivot.add(lid);
+  if(isOrg){const cm=S.smoke?smoke:clr,ce=S.orgEdge?M(S.orgEdge,0.45):clrEdge;
+    at(BL(lw-0.2,ld-0.2,LH,0.9,0.05,cm),0,0,0,lid);at(block(lw-0.2,ld-0.2,0.12,0.9,0.02,ce,0.35,{holeC:0.8}),0,0,0,lid);
+    at(box(1.0,0.07,ld-1.2,clrEdge),0,LH-0.03,0,lid);
+    if(sp.handle) genHandle(lid,Math.min(9,lw*0.5),0.5,M(0x1a1a1b,0.55),M(0x1a1a1b,0.55),LH,"w")}
+  else{
+    const lidMat=sp.lidC?M(sp.lidC,0.5):lidM;at(BL(lw,ld,LH,1.0,0.12,lidMat),0,0,0,lid);
+    if(sp.lidC) at(block(lw*0.5,ld*0.62,0.12,0.3,0.03,lidM),0,LH-0.04,0,lid);
+    if(S.label&&kind=="box") at(box(Math.min(3.4,lw*0.3),0.55,0.05,M(0xfdbb13,0.45)),0,LH*0.5,ld/2+0.01,lid);
+    if(S.studs){const sm2=M(S.lid,0.5),nx=lw<15?2:4;for(let i=0;i<nx;i++)for(let j=0;j<2;j++){const c=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.35,0.5,8),sm2);c.rotation.y=Math.PI/8;c.castShadow=true;at(c,(i-(nx-1)/2)*lw/(nx+0.4),LH+0.25,(j-0.5)*ld*0.45,lid)}}
+    at(block(lw-2.4,ld-2.4,0.05,0.6,0.02,M(S.lid,0.8)),0,LH-0.02,0,lid);              // top panel
+    if(S.trayLid){for(const s of [-1,1]){at(box(lw-1.2,0.3,0.45,lidM),0,LH+0.1,s*(ld/2-0.55),lid);at(box(0.45,0.3,ld-1.2,lidM),s*(lw/2-0.55),LH+0.1,0,lid)}at(box(lw*0.22,0.12,ld-1.4,lidM),-lw*0.08,LH+0.03,0,lid)}
+    else for(const s of [-1,1]){at(box(lw*0.28,0.22,0.7,lidM),s*lw*0.2,LH+0.08,-ld*0.18,lid);at(box(lw*0.28,0.22,0.7,lidM),s*lw*0.2,LH+0.08,ld*0.18,lid)}   // stacking ribs
+    if(S.cornerAcc)for(const sx of [-1,1])for(const sz of [-1,1]) at(block(1.4,1.4,0.5,0.35,0.05,accM),sx*(lw/2-0.7),LH-0.45,sz*(ld/2-0.7),lid);
+    if(S.sideAcc)for(const sx of [-1,1]) at(block(1.0,3.0,0.45,0.2,0.05,accM),sx*(lw/2-0.4),LH-0.3,-ld*0.15,lid);
+    if(hinged&&HB<9&&S.logo!="tstak"&&S.logo!="flex") {}                            // small boxes keep the logo on the body
+    if(sp.handle){const hs=sp.handle;
+      if(hs=="long") genHandle(lid,lw*0.78,1.6,lidM,lidM,LH,"w");
+      else if(hs=="tall") foldH=genHandle(lid,lw*0.8,5.8,lidM,alu,LH-0.4,"w",1);
+      else if(hs=="flex") foldH=genHandle(lid,lw-1.2,5.0,alu,M(0x141517,0.6),LH-0.3,"w",1);
+      else if(hs=="d") genHandle(lid,ld*0.6,1.2,lidM,lidM,LH,"d");
+      else{const hm=S.handleC?M(S.handleC,0.5):lidM;genHandle(lid,Math.min(8,lw*0.4),1.4,hm,hm,LH,"w")}}
+    if(kind=="box"&&(S.logo=="tstak"||S.logo=="craftsman")) genLogo(lid,S,0,LH*0.5,ld/2+0.02,lw)}
+  // ---------- latches ----------
+  if(isOrg&&S.orgBumpers)for(const sx of [-1,1])for(const sz of [-1,1]) at(block(1.3,1.3,1.6,0.35,0.06,M(0x141516,0.6)),sx*(bw/2-0.45),HB-0.9,sz*(bd/2-0.45),root);
+  if(isOrg&&S.orgLatch&&!S.latch) latches.push(genLatch(root,0,HB-S.orgLatch.h*0.55,FZ+0.08,S.orgLatch,1));
+  if(hinged&&S.latch){const s=S.latchCenter?Math.min(1,H/7.5):isOrg?Math.min(0.6,(H)/5.5):Math.min(1,H/6.5);const lf=kind=="box"&&S.latchX&&W>=15?S.latchX:0.3,lx=S.latchCenter?[0]:W>=15||sp.latch2?[-W*lf,W*lf]:[0];
+    for(const x of lx) latches.push(genLatch(root,x,HB-S.latch.h*s*0.55,FZ+(kind=="box"&&S.panel?0.12:0.08),S.latch,s))}
+  if(hinged&&S.latchCenter&&(isOrg||HB<9)) genLogo(root,S,0,HB+0.15,FZ+0.42,8);
+  if(hinged)btn.push({label:()=>anim.goal?'Close lid':'Open lid',pressed:()=>!!anim.goal,click:()=>{anim.goal=anim.goal?0:1}});
+  if(foldH){foldH.rotation.x=-1.5;btn.push({label:()=>hs2.goal?'Fold handle down':'Raise handle',pressed:()=>!!hs2.goal,click:()=>{hs2.goal=hs2.goal?0:1}})}
+  const top=H+(sp.handle=="flex"||sp.handle=="tall"?6:sp.handle?2:0),R=Math.hypot(W,D,top)*1.65,u=[27,19,33].map(v=>v/46.7);
+  return {root,target:top*0.42,dist:[R*0.35,R*2.4],
+   views:{iso:u.map((v,i)=>v*R+(i==1?top*0.2:0)),front:[0,top*0.45,R],side:[R,top*0.45,0],top:[0,R*1.05,0.01],back:[-R*0.2,top*0.6,-R*0.9]},
+   buttons:btn,
+   tick(step){
+     if(foldH){hs2.up=mv(hs2.up,hs2.goal,step*1.6);foldH.rotation.x=-1.5*(1-sm(hs2.up))}   // folded flat on the lid by default
+     if(drawers.length){for(const d of drawers){d.t=mv(d.t,d.goal,step*1.1);d.dr.position.z=Math.min(bd*0.72,12)*sm(d.t)}return}
+     anim.open=mv(anim.open,anim.goal,step*1.4);const o=anim.open;
+     if(door){if(door.userData.side)door.rotation.y=sm(o)*1.75;else door.rotation.x=-sm(o)*1.62;return}
+     const k=sm(o/0.35);for(const g of latches)g.rotation.x=1.25*k;
+     pivot.rotation.x=-sm((o-0.25)/0.75)*1.9}}
+}
+/* ===== shared viewer ===== */
+const BUILD={"48-22-8424":buildToolbox,"48-22-8442":()=>buildDrawer([1,1]),"48-22-8441":()=>buildDrawer([1]),"48-22-8443":()=>buildDrawer([1,1,1]),"48-22-8447":()=>buildDrawer([4.9,2.3,2.3]),"48-22-8444":()=>buildDrawer([1,1,1,1])},cache={};
+for(const k in PACK)BUILD[k]=()=>buildPack(PACK[k]);
+const GEN={"DWST08035":{"b":"tsys","W":10.04,"D":15.11,"H":13.94,"kind":"box","handle":"d","latch2":1},"DWST08165":{"b":"tsys","W":21.26,"D":14.63,"H":7.02,"kind":"box","bigFront":1,"LH":2.8},"DWST08300":{"b":"tsys","W":21.26,"D":14.63,"H":12.29,"kind":"box","handle":"w"},"DWST08400":{"b":"tsys","W":21.65,"D":14.63,"H":16.19,"kind":"box","handle":"w"},"DWST08320":{"b":"tsys","W":21.8,"D":12.6,"H":13.65,"kind":"drawer","fr":[1,1]},"DWST08330":{"b":"tsys","W":21.3,"D":12.4,"H":12.7,"kind":"drawer","fr":[1,1,1]},"DWST08020":{"b":"tsys","W":10.47,"D":14.45,"H":5.2,"kind":"org","clearBase":1},"DWST08040":{"b":"tsys","W":21.13,"D":14.63,"H":5.13,"kind":"org"},"54824MB":{"b":"klein","W":10.9,"D":15.5,"H":14.4,"kind":"box"},"54804MB":{"b":"klein","W":22.0,"D":15.5,"H":6.6,"kind":"box"},"54300MBX":{"b":"klein","W":22.0,"D":16.1,"H":7.5,"kind":"box"},"54803MB":{"b":"klein","W":22.0,"D":15.5,"H":11.7,"kind":"box"},"54200MBX":{"b":"klein","W":22.0,"D":16.1,"H":12.1,"kind":"box"},"54843MB":{"b":"klein","W":10.75,"D":15.66,"H":7.5,"kind":"drawer","fr":[1]},"54844MB":{"b":"klein","W":22.0,"D":15.66,"H":7.5,"kind":"drawer","fr":[1]},"54821MB":{"b":"klein","W":22.3,"D":16.4,"H":14.4,"kind":"drawer","fr":[1]},"54822MB":{"b":"klein","W":22.3,"D":16.4,"H":14.4,"kind":"drawer","fr":[1,1]},"54823MB":{"b":"klein","W":22.3,"D":16.4,"H":14.4,"kind":"drawer","fr":[1,1,1]},"54723MB":{"b":"klein","W":22.3,"D":16.4,"H":14.4,"kind":"drawer","fr":[2,1,1],"bar":1,"logoDrawer":0},"54809MB":{"b":"klein","W":10.9,"D":17.0,"H":2.9,"kind":"org"},"54807MB":{"b":"klein","W":22.0,"D":17.0,"H":2.9,"kind":"org"},"54808MB":{"b":"klein","W":10.9,"D":15.5,"H":5.2,"kind":"org"},"54500MBX":{"b":"klein","W":10.9,"D":15.5,"H":5.2,"kind":"org"},"54806MB":{"b":"klein","W":22.0,"D":15.5,"H":5.2,"kind":"org"},"54400MBX":{"b":"klein","W":22.0,"D":15.7,"H":5.2,"kind":"org"},"TB-B1-B-60C":{"b":"tb","W":10.4,"D":16.0,"H":13.5,"kind":"box"},"TB-B1-B-30":{"b":"tb","W":21.0,"D":16.0,"H":7.2,"kind":"box"},"TB-B1-B-50":{"b":"tb","W":21.0,"D":16.0,"H":11.7,"kind":"box","frontH":1},"TB-B1-B-70":{"b":"tb","W":21.0,"D":16.0,"H":15.6,"kind":"box"},"TB-B1-D-30-1":{"b":"tb","W":21.0,"D":16.0,"H":8.8,"kind":"drawer","fr":[1]},"TB-B1-D-71":{"b":"tb","W":20.98,"D":15.98,"H":15.55,"kind":"drawer","fr":[1]},"TB-B1-D-72":{"b":"tb","W":20.98,"D":15.98,"H":15.55,"kind":"drawer","fr":[1,1]},"TB-B1-D-70-3":{"b":"tb","W":21.0,"D":16.0,"H":15.6,"kind":"drawer","fr":[1,1,1]},"TB-B1-D-73":{"b":"tb","W":20.98,"D":15.98,"H":15.55,"kind":"drawer","fr":[1,1,1]},"TB-B1-D-74":{"b":"tb","W":20.98,"D":15.98,"H":15.55,"kind":"drawer","fr":[1,1,1,1]},"TB-B1-O-30":{"b":"tb","W":21.0,"D":16.0,"H":7.2,"kind":"org"},"FS1103":{"b":"flex","W":22.0,"D":15.7,"H":8.0,"kind":"box"},"FS1102":{"b":"flex","W":22.0,"D":15.7,"H":11.7,"kind":"box","handle":"flex"},"FS1107":{"b":"flex","W":22.0,"D":15.1,"H":16.3,"kind":"cab"},"FS1106":{"b":"flex","W":22.0,"D":15.1,"H":16.3,"kind":"drawer","fr":[1,1]},"FS1105":{"b":"flex","W":22.0,"D":15.1,"H":16.3,"kind":"drawer","fr":[1,1,1]},"FS1302":{"b":"flex","W":10.8,"D":14.9,"H":5.7,"kind":"org"},"FS1301":{"b":"flex","W":22.0,"D":15.7,"H":5.7,"kind":"org"},"FS1303":{"b":"flex","W":22.0,"D":15.6,"H":8.0,"kind":"org"},"DWST17807":{"b":"tstak","W":17.25,"D":13.0,"H":6.375,"kind":"box","handle":"w"},"DWST17808":{"b":"tstak","W":17.25,"D":13.0,"H":7.3,"kind":"box","handle":"tall","lidC":16628499},"DWST17806":{"b":"tstak","W":17.3,"D":13.0,"H":11.9,"kind":"box","handle":"w"},"DWST17814":{"b":"tstak","W":17.81,"D":13.31,"H":12.61,"kind":"box","handle":"tall","lidC":16628499},"DWST17803":{"b":"tstak","W":16.69,"D":12.24,"H":6.86,"kind":"drawer","fr":[1],"handle":"w"},"DWST17804":{"b":"tstak","W":17.3,"D":12.3,"H":6.9,"kind":"drawer","fr":[1,1],"handle":"w"},"DWST17805":{"b":"tstak","W":17.3,"D":13.0,"H":5.6,"kind":"org","handle":1}};
+for(const k in GEN)BUILD[k]=()=>buildGen(GEN[k]);
+const GEN2={"254069":{"b":"ridgid","W":22.48,"D":13.82,"H":6.56,"kind":"box"},"254067":{"b":"ridgid","W":22.48,"D":14.02,"H":12.44,"kind":"box","handle":"w"},"254073":{"b":"ridgid","W":22.4,"D":14.9,"H":16.1,"kind":"box","handle":"w"},"271383":{"b":"ridgid","W":22.3,"D":15.2,"H":16.3,"kind":"drawer","fr":[1]},"257067":{"b":"ridgid","W":22.3,"D":15.2,"H":16.2,"kind":"drawer","fr":[1,1]},"255334":{"b":"ridgid","W":22.28,"D":15.16,"H":16.26,"kind":"drawer","fr":[1,1,1]},"257068":{"b":"ridgid","W":22.28,"D":15.16,"H":16.26,"kind":"drawer","fr":[1,1,1,1]},"254071":{"b":"ridgid","W":10.55,"D":13.7,"H":3.74,"kind":"org"},"238093":{"b":"ridgid","W":22.2,"D":13.58,"H":5.04,"kind":"org"},"KCS-SSBOX1-03":{"b":"kobalt","W":21.25,"D":14,"H":7,"kind":"box"},"KCS-MTBOX1-03":{"b":"kobalt","W":21.25,"D":14,"H":11,"kind":"box","handle":"w"},"410-225-131":{"b":"kobalt","W":21,"D":13,"H":14,"kind":"drawer","fr":[1],"handle":"w"},"KCSA-2DRW1-03":{"b":"kobalt","W":21,"D":14.16,"H":13.5,"kind":"drawer","fr":[1,1],"handle":"w"},"410-374-131":{"b":"kobalt","W":21,"D":13,"H":14,"kind":"drawer","fr":[2,1,1],"handle":"w"},"KCSA-HORG1-03":{"b":"kobalt","W":10.14,"D":13.4,"H":5,"kind":"org"},"KCSA-FORG1-03":{"b":"kobalt","W":21,"D":14,"H":5.1,"kind":"org"},"STM101":{"b":"ryobi","W":22.75,"D":17.25,"H":6.0,"kind":"box"},"STM102":{"b":"ryobi","W":22.75,"D":17.25,"H":9.25,"kind":"box"},"STM301":{"b":"ryobi","W":19.0,"D":16.0,"H":12.0,"kind":"drawer","fr":[1,1]},"STM302":{"b":"ryobi","W":19.0,"D":16.0,"H":12.0,"kind":"drawer","fr":[1,1,1]},"STM303":{"b":"ryobi","W":20.0,"D":18.0,"H":6.0,"kind":"org"},"STM304":{"b":"ryobi","W":10.5,"D":18.0,"H":6.0,"kind":"org"},"CMST17830":{"b":"craftsman","W":17.0,"D":13.0,"H":6.87,"kind":"box","handle":"w"},"CMST17825":{"b":"craftsman","W":17.0,"D":13.0,"H":11.87,"kind":"box","handle":"w"},"CMST17803":{"b":"craftsman","W":17.0,"D":12.5,"H":6.87,"kind":"drawer","fr":[1],"handle":"w"},"CMST17804":{"b":"craftsman","W":17.0,"D":12.5,"H":6.87,"kind":"drawer","fr":[1,1],"handle":"w"},"CMST17817":{"b":"craftsman","W":17.16,"D":13.14,"H":4.66,"kind":"org","handle":1},"CMST17828":{"b":"craftsman","W":17.16,"D":9.75,"H":2.73,"kind":"org"},"CMST17827":{"b":"craftsman","W":10.37,"D":7.5,"H":2.76,"kind":"org"}};
+for(const k in GEN2)BUILD[k]=()=>buildGen(GEN2[k]);
+let ready=false,renderer,scene,camera,controls,cur=null,curKey=null,tw=null,last=performance.now(),mode3=true,lastX=null;
+function init(){
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;st.appendChild(renderer.domElement);
+  scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+  camera=new THREE.PerspectiveCamera(32,1,0.5,500);
+  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2-0.03;controls.autoRotateSpeed=1.6;
+  controls.addEventListener('start',()=>{tw=null;$("m3").querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed','false'))});
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6a6a6a,0.85));
+  const fill=new THREE.DirectionalLight(0xffffff,0.55);fill.position.set(-30,18,-24);scene.add(fill);
+  const sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(16,40,26);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:120});sun.shadow.bias=-0.0005;scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:0.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  new ResizeObserver(()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<520?44:32;camera.updateProjectionMatrix()}).observe(st);
+  // iPhone/iPad: keep pinches and long presses on the model from zooming or selecting the page
+  for(const ev of ['gesturestart','gesturechange','gestureend'])st.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+  renderer.domElement.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+  renderer.domElement.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+  controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};controls.rotateSpeed=0.9;
+  $("m3msg")?.remove();ready=true;requestAnimationFrame(frame)}
+function frame(now){requestAnimationFrame(frame);
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!cur||st.hidden||!st.offsetParent)return;
+  if(tw){const k=reduce?1:sm((now-tw.t0)/700);camera.position.lerpVectors(tw.from,tw.to,k);if(k>=1)tw=null}
+  const before=cur.buttons.map(b=>b.label()+b.pressed()).join();
+  cur.tick(reduce?1:dt);
+  if(cur.buttons.map(b=>b.label()+b.pressed()).join()!==before)bar();
+  controls.update();renderer.render(scene,camera)}
+const VL={iso:'3/4',front:'Front',side:'Side',top:'Top',back:'Back'};
+function bar(){const f=document.activeElement?.closest?.('#m3')?document.activeElement.dataset:null;
+  $("m3").innerHTML=cur.buttons.map((b,i)=>`<button class="btn" data-b="${i}" aria-pressed="${b.pressed()}">${b.label()}</button>`).join('')+
+   '<span style="flex:1"></span>'+Object.keys(VL).map(v=>`<button class="btn" data-v="${v}" aria-pressed="false">${VL[v]}</button>`).join('')+
+   `<button class="btn" data-spin="1" aria-pressed="${controls.autoRotate}">Spin</button>`;
+  if(f){const q=f.b!=null?`[data-b="${f.b}"]`:f.v?`[data-v="${f.v}"]`:f.spin?'[data-spin]':null;if(q)$("m3").querySelector(q)?.focus()}}
+function go(v){tw={from:camera.position.clone(),to:new THREE.Vector3(...cur.views[v]),t0:performance.now()};controls.target.set(0,cur.target,0);
+  $("m3").querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+$("m3").onclick=e=>{const t=e.target.closest('button');if(!t||!cur)return;
+  if(t.dataset.b!=null){cur.buttons[+t.dataset.b].click();bar()}
+  else if(t.dataset.v)go(t.dataset.v);
+  else if(t.dataset.spin){controls.autoRotate=!controls.autoRotate;t.setAttribute('aria-pressed',controls.autoRotate)}};
+function setModel(key){if(curKey===key)return;if(cur)scene.remove(cur.root);
+  cur=cache[key]??=BUILD[key]();scene.add(cur.root);curKey=key;tw=null;
+  [controls.minDistance,controls.maxDistance]=cur.dist;camera.position.set(...cur.views.iso);controls.target.set(0,cur.target,0);controls.update();bar()}
+window.view3d=x=>{lastX=x;const key=x&&BUILD[x.m]?x.m:null,on=!!key&&mode3;
+  $("vt").hidden=!key;st.hidden=!on;$("m3").hidden=!on;$("draw").hidden=on;$("cap").hidden=on;
+  $("v3d").setAttribute('aria-pressed',mode3);$("v2d").setAttribute('aria-pressed',!mode3);
+  if(on){if(!ready)init();setModel(key)}};
+$("v3d").onclick=()=>{mode3=true;window.view3d(lastX)};
+$("v2d").onclick=()=>{mode3=false;window.view3d(lastX)};
+window.view3d(typeof current==='function'?current():null);
+}
+
+</script>
+</body></html>
